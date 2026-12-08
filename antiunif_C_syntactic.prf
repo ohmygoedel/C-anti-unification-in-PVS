@@ -1,0 +1,2588 @@
+(|antiunif_C_syntactic|
+ (|C_free?_TCC1| 0
+  (|C_free?_TCC1-1| NIL 4005069739 ("" (TERMINATION-TCC) NIL)
+   ((<< ADT-DEF-DECL "(strict_well_founded?[first_order_term])"
+     |first_order_term_adt| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL (|C_free?| TERMINATION "C_free?(t1)" "NIL" (46 20 46 31))))
+ (|C_free?_TCC2| 0
+  (|C_free?_TCC2-1| NIL 4005069739 ("" (TERMINATION-TCC) NIL)
+   ((<< ADT-DEF-DECL "(strict_well_founded?[first_order_term])"
+     |first_order_term_adt| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL (|C_free?| TERMINATION "C_free?(t2)" "NIL" (46 36 46 47))))
+ (|C_free?_TCC3| 0
+  (|C_free?_TCC3-1| NIL 4005069739 ("" (TERMINATION-TCC) NIL)
+   ((<< ADT-DEF-DECL "(strict_well_founded?[first_order_term])"
+     |first_order_term_adt| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL (|C_free?| TERMINATION "C_free?(u)" "NIL" (47 37 47 47))))
+ (|C_free_C_term| 0
+  (|C_free_C_term-1| NIL 4005074706
+   ("" (INDUCT "t")
+    (("1" (SKOSIMP*) NIL) ("2" (SKOSIMP*) NIL) ("3" (SKOSIMP*) NIL)
+     ("4" (SKOSIMP*)
+      (("4" (EXPAND "C_free?" -3)
+        (("4" (EXPAND "C_term?" 1) (("4" (GROUND) NIL)))))))
+     ("5" (SKOSIMP*)
+      (("5" (EXPAND "C_free?" -2)
+        (("5" (EXPAND "C_term?" 1) (("5" (GROUND) NIL)))))))))
+   ((|first_order_term_induction| FORMULA-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL))
+   SHOSTAK))
+ (|eq_C_C_free| 0
+  (|eq_C_C_free-1| NIL 4005072263
+   ("" (INDUCT "s")
+    (("1" (SKOSIMP*) (("1" (IFF) (("1" (TYPEPRED "s!1") NIL)))))
+     ("2" (SKOSIMP*) (("2" (IFF) (("2" (EXPAND "eq_C" 1) NIL)))))
+     ("3" (SKOSIMP*) (("3" (IFF) (("3" (EXPAND "eq_C" 1) NIL)))))
+     ("4" (SKOSIMP*) (("4" (IFF) (("4" (EXPAND "eq_C" 1) NIL)))))
+     ("5" (SKOSIMP*)
+      (("5" (IFF)
+        (("5" (LABEL "ih1" -1)
+          (("5" (LABEL "ih2" -2)
+            (("5"
+              (LEMMA "eq_C_unfold"
+               ("s" "pair(pair1_var!1, pair2_var!1)" "t" "t!1"))
+              (("5" (EXPAND "C_free?" -5)
+                (("5" (EXPAND "C_term?" -4)
+                  (("5" (FLATTEN)
+                    (("5" (ASSERT)
+                      (("5" (CASE "pair?(t!1)")
+                        (("1" (LEMMA "C_term_term1" ("u" "t!1"))
+                          (("1" (LEMMA "C_term_term2" ("u" "t!1"))
+                            (("1"
+                              (LEMMA "first_order_term_pair_eta"
+                               ("pair?_var" "t!1"))
+                              (("1" (ASSERT)
+                                (("1" (INST "ih1" "term1(t!1)")
+                                  (("1" (INST "ih2" "term2(t!1)")
+                                    (("1" (IFF)
+                                      (("1"
+                                        (CASE
+                                            "pair(pair1_var!1, pair2_var!1) = t!1")
+                                        (("1" (REPLACE -1 :DIR RL)
+                                          (("1" (GROUND) NIL)))
+                                         ("2" (GROUND) NIL)))))))))))))))))
+                         ("2" (GROUND) NIL)))))))))))))))))))))
+     ("6" (SKOSIMP*)
+      (("6" (IFF)
+        (("6" (LABEL "ih" -1)
+          (("6"
+            (LEMMA "eq_C_unfold" ("s" "app(app1_var!1, app2_var!1)" "t" "t!1"))
+            (("6" (EXPAND "C_free?" -4)
+              (("6" (EXPAND "C_term?" -3)
+                (("6" (FLATTEN)
+                  (("6" (ASSERT)
+                    (("6" (CASE "app?(t!1)")
+                      (("1" (LEMMA "C_term_arg" ("u" "t!1"))
+                        (("1"
+                          (LEMMA "first_order_term_app_eta" ("app?_var" "t!1"))
+                          (("1" (ASSERT)
+                            (("1" (INST "ih" "arg(t!1)")
+                              (("1" (IFF)
+                                (("1"
+                                  (CASE "app(app1_var!1, app2_var!1) = t!1")
+                                  (("1" (REPLACE -1 :DIR RL)
+                                    (("1" (GROUND) NIL)))
+                                   ("2" (GROUND) NIL)))))))))))))
+                       ("2" (GROUND) NIL)))))))))))))))))))))
+   ((|first_order_term_app_eta| FORMULA-DECL NIL |first_order_term_adt| NIL)
+    (|arg| ADT-ACCESSOR-DECL "[(app?) -> first_order_term]"
+     |first_order_term_adt| NIL)
+    (|C_term_arg| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|app?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|app| ADT-CONSTRUCTOR-DECL "[[f_symbol, first_order_term] -> (app?)]"
+     |first_order_term_adt| NIL)
+    (|pair| ADT-CONSTRUCTOR-DECL
+     "[[first_order_term, first_order_term] -> (pair?)]" |first_order_term_adt|
+     NIL)
+    (|pair?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|eq_C_unfold| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|C_term_term1| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|first_order_term_pair_eta| FORMULA-DECL NIL |first_order_term_adt| NIL)
+    (|term1| ADT-ACCESSOR-DECL "[(pair?) -> first_order_term]"
+     |first_order_term_adt| NIL)
+    (|term2| ADT-ACCESSOR-DECL "[(pair?) -> first_order_term]"
+     |first_order_term_adt| NIL)
+    (|C_term_term2| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|first_order_term_induction| FORMULA-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|eq_C| DEF-DECL "bool" |first_order_C_equality| NIL)
+    (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL))
+   SHOSTAK))
+ (|C_free_confs_cons| 0
+  (|C_free_confs_cons-1| NIL 4005317855
+   ("" (SKEEP)
+    (("" (IFF)
+      (("" (EXPAND "C_free_confs?")
+        (("" (SPLIT)
+          (("1" (FLATTEN)
+            (("1" (LABEL "free_cons" -1)
+              (("1" (SPLIT 1)
+                (("1" (INST "free_cons" "c")
+                  (("1" (EXPAND "member" "free_cons") NIL)))
+                 ("2" (SKOLEM 1 "d")
+                  (("2" (FLATTEN)
+                    (("2" (INST "free_cons" "d")
+                      (("2" (EXPAND "member" "free_cons")
+                        (("2" (ASSERT) NIL)))))))))))))))
+           ("2" (FLATTEN)
+            (("2" (LABEL "free_l" -2)
+              (("2" (SKOLEM 1 "d")
+                (("2" (FLATTEN)
+                  (("2" (LABEL "mem_d" -3)
+                    (("2" (EXPAND "member" "mem_d")
+                      (("2" (SPLIT "mem_d")
+                        (("1" (REPLACE "mem_d") NIL)
+                         ("2" (INST "free_l" "d")
+                          (("2" (ASSERT) NIL)))))))))))))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|append_AUTs_C_syntactic| 0
+  (|append_AUTs_C_syntactic-1| NIL 4005069936
+   ("" (INDUCT "l1")
+    (("1" (SKEEP) (("1" (EXPAND "append" 1) NIL)))
+     ("2" (SKOLEM 1 ("h" "t"))
+      (("2" (FLATTEN)
+        (("2" (LABEL "IH" -1)
+          (("2" (SKEEP)
+            (("2" (EXPAND "append" 1)
+              (("2" (INST "IH" "l2")
+                (("2" (REPLACE "IH" 1) (("2" (PROPAX) NIL)))))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|every_C_AUTs| 0
+  (|every_C_AUTs-1| NIL 4005073599
+   ("" (INDUCT "leq")
+    (("1" (EXPAND "every") NIL)
+     ("2" (SKOSIMP*)
+      (("2" (EXPAND "every" 1)
+        (("2" (TYPEPRED "cons1_var!1`lhs")
+          (("2" (TYPEPRED "cons1_var!1`rhs") (("2" (ASSERT) NIL)))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|C_free_AUTs_every_C_term| 0
+  (|C_free_AUTs_every_C_term-1| NIL 4005075926
+   ("" (SKEEP)
+    (("" (LABEL "hyp" -1)
+      (("" (LEMMA "every_member[antiunif.AUT]" ("l" "leq"))
+        ((""
+          (LEMMA "every_implies[antiunif.AUT]"
+           ("P" "{c: antiunif.AUT | member(c, leq)}" "Q"
+            "LAMBDA (t: antiunif.AUT): C_term?(t`lhs) AND C_term?(t`rhs)" "l"
+            "leq"))
+          (("" (GROUND)
+            (("" (SKOSIMP)
+              (("" (EXPAND "C_free_AUTs?" "hyp")
+                (("" (INST "hyp" "x!1")
+                  (("" (ASSERT)
+                    (("" (EXPAND "C_free_AUT?" "hyp")
+                      (("" (FLATTEN)
+                        (("" (LEMMA "C_free_C_term" ("t" "x!1`lhs"))
+                          (("" (LEMMA "C_free_C_term" ("t" "x!1`rhs"))
+                            (("" (GROUND) NIL)))))))))))))))))))))))))))
+   ((|every_implies| FORMULA-DECL NIL |more_list_props| |structures|)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|length_AUTs_C_syntactic| 0
+  (|length_AUTs_C_syntactic-1| NIL 4005070926
+   ("" (INDUCT "leq") (("" (SKOSIMP*) NIL)))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|vars_AUTs_C_syntactic| 0
+  (|vars_AUTs_C_syntactic-1| NIL 4005069936
+   ("" (INDUCT "leq")
+    (("1" (EXPAND "vars" 1) NIL)
+     ("2" (SKOLEM 1 ("h" "t"))
+      (("2" (FLATTEN)
+        (("2" (LABEL "IH" -1)
+          (("2" (EXPAND "vars" 1)
+            (("2" (REPLACE "IH" 1) (("2" (EXPAND "vars" 1) NIL)))))))))))))
+   ((|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|vars| CONST-DECL "finite_set[variable]" |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|vars| DEF-DECL "finite_set[variable]" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|vars| DEF-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|finite_set| TYPE-EQ-DECL NIL |finite_sets| NIL)
+    (|is_finite| CONST-DECL "bool" |finite_sets| NIL))
+   SHOSTAK))
+ (|labels_AUTs_C_syntactic| 0
+  (|labels_AUTs_C_syntactic-1| NIL 4005069936
+   ("" (INDUCT "leq")
+    (("1" (EXPAND "labels" 1) NIL)
+     ("2" (SKOLEM 1 ("h" "t"))
+      (("2" (FLATTEN)
+        (("2" (LABEL "IH" -1)
+          (("2" (EXPAND "labels" 1) (("2" (REPLACE "IH" 1) NIL)))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|labels| DEF-DECL "finite_set[variable]" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|labels| DEF-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|finite_set| TYPE-EQ-DECL NIL |finite_sets| NIL)
+    (|is_finite| CONST-DECL "bool" |finite_sets| NIL))
+   SHOSTAK))
+ (|allSolvedAUTs_C_syntactic| 0
+  (|allSolvedAUTs_C_syntactic-1| NIL 4005069936
+   ("" (INDUCT "leq")
+    (("1" (EXPAND "allSolvedAUTs?" +) NIL)
+     ("2" (SKOSIMP*)
+      (("2" (IFF)
+        (("2" (EXPAND "allSolvedAUTs?" +)
+          (("2" (EXPAND "match_Sol?")
+            (("2" (EXPAND "match_DecF?")
+              (("2" (EXPAND "match_DecP?")
+                (("2" (EXPAND "match_Synt?")
+                  (("2" (GROUND) NIL)))))))))))))))))
+   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|allSolvedAUTs?| DEF-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|allSolvedAUTs?| DEF-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|AUT_repeated_in_syn_C| 0
+  (|AUT_repeated_in_syn_C-1| NIL 4005069936
+   ("" (INDUCT "leq")
+    (("1" (SKOSIMP*) (("1" (EXPAND "AUT_repeated_in?" -1) NIL)))
+     ("2" (SKOSIMP*)
+      (("2" (INST -1 "eq!1")
+        (("2" (EXPAND "AUT_repeated_in?" -2)
+          (("2" (EXPAND "AUT_repeated_in?" 1)
+            (("2" (EXPAND "repeated_AUT?")
+              (("2" (LEMMA "eq_C_reflexive" ("t" "cons1_var!1`lhs"))
+                (("2" (LEMMA "eq_C_reflexive" ("t" "cons1_var!1`rhs"))
+                  (("2" (GROUND) NIL)))))))))))))))))
+   ((|repeated_AUT?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|repeated_AUT?| CONST-DECL "bool" |antiunif| NIL)
+    (|eq_C_reflexive| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|AUT_repeated_in?| DEF-DECL "bool" |antiunif_C| NIL)
+    (|AUT_repeated_in?| DEF-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|nonrepeated_C_syntactic| 0
+  (|nonrepeated_C_syntactic-1| NIL 4005069936
+   ("" (INDUCT "leq")
+    (("1" (SKOSIMP*)
+      (("1" (EXPAND "nonrepeated?" 1) (("1" (EXPAND "length") NIL)))))
+     ("2" (SKOSIMP*)
+      (("2" (EXPAND "nonrepeated?" -2)
+        (("2" (EXPAND "nonrepeated?" 1)
+          (("2" (EXPAND "first_AUT_repeated?")
+            (("2"
+              (LEMMA "AUT_repeated_in_syn_C"
+               ("eq" "cons1_var!1" "leq" "cons2_var!1"))
+              (("2" (GROUND) NIL)))))))))))))
+   ((|first_AUT_repeated?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|first_AUT_repeated?| CONST-DECL "bool" |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nonrepeated?| DEF-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nonrepeated?| DEF-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|validConfiguration_C_syntactic| 0
+  (|validConfiguration_C_syntactic-1| NIL 4005070849
+   ("" (SKEEP)
+    (("" (TYPEPRED "c")
+      ((""
+        (LEMMA "vars_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+        ((""
+          (LEMMA "labels_AUTs_C_syntactic"
+           ("leq" "append(c`unsolved, c`solved)"))
+          ((""
+            (LEMMA "length_AUTs_C_syntactic"
+             ("leq" "append(c`unsolved, c`solved)"))
+            (("" (LEMMA "allSolvedAUTs_C_syntactic" ("leq" "c`solved"))
+              (("" (LEMMA "nonrepeated_C_syntactic" ("leq" "c`solved"))
+                ((""
+                  (LEMMA "append_AUTs_C_syntactic"
+                   ("l1" "c`unsolved" "l2" "c`solved"))
+                  (("" (EXPAND "validConfiguration?")
+                    (("" (EXPAND "valid_AUTs?")
+                      (("" (EXPAND "validSolvedAUTs?")
+                        (("" (GROUND) NIL)))))))))))))))))))))))
+   ((|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|valid_AUTs?| CONST-DECL "bool" |antiunif| NIL)
+    (|valid_AUTs?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validSolvedAUTs?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validSolvedAUTs?| CONST-DECL "bool" |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|match_DecF_C_syntactic_TCC1| 0
+  (|match_DecF_C_syntactic_TCC1-1| NIL 4005078621
+   ("" (SKEEP) (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c")) NIL)))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|match_DecF_C_syntactic| SUBTYPE "c" "(antiunif.validConfiguration?)"
+    (136 75 136 76))))
+ (|match_DecF_C_syntactic| 0
+  (|match_DecF_C_syntactic-1| NIL 4005078621
+   ("" (SKEEP)
+    (("" (IFF)
+      (("" (EXPAND "match_DecF_conf?")
+        (("" (EXPAND "match_DecF?") (("" (EXPAND "match_DecF?") NIL)))))))))
+   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|match_DecP_C_syntactic| 0
+  (|match_DecP_C_syntactic-1| NIL 4005078621
+   ("" (SKEEP)
+    (("" (IFF)
+      (("" (EXPAND "match_DecP_conf?")
+        (("" (EXPAND "match_DecP?") (("" (EXPAND "match_DecP?") NIL)))))))))
+   ((|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|match_Synt_C_syntactic| 0
+  (|match_Synt_C_syntactic-1| NIL 4005078621
+   ("" (SKEEP)
+    (("" (IFF)
+      (("" (EXPAND "match_Synt_conf?")
+        (("" (EXPAND "match_Synt?") (("" (EXPAND "match_Synt?") NIL)))))))))
+   ((|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|match_Sol_C_syntactic| 0
+  (|match_Sol_C_syntactic-1| NIL 4005078621
+   ("" (SKEEP)
+    (("" (IFF)
+      (("" (EXPAND "match_Sol_conf?")
+        (("" (EXPAND "match_Sol?")
+          (("" (EXPAND "match_Sol?")
+            (("" (EXPAND "match_DecF?")
+              (("" (EXPAND "match_DecP?")
+                (("" (EXPAND "match_Synt?") NIL)))))))))))))))
+   ((|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|vars_conf_C_syntactic| 0
+  (|vars_conf_C_syntactic-1| NIL 4005076408
+   ("" (SKEEP)
+    (("" (EXPAND "vars" 1)
+      ((""
+        (LEMMA "vars_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+        ((""
+          (LEMMA "labels_AUTs_C_syntactic"
+           ("leq" "append(c`unsolved, c`solved)"))
+          ((""
+            (LEMMA "append_AUTs_C_syntactic"
+             ("l1" "c`unsolved" "l2" "c`solved"))
+            (("" (ASSERT) NIL)))))))))))
+   ((|vars| CONST-DECL "finite_set[variable]" |antiunif| NIL)
+    (|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|finite_union| APPLICATION-JUDGEMENT "finite_set[nat]"
+     |max_finite_set_nat| |ints|)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   SHOSTAK))
+ (|valid_plc_singleton| 0
+  (|valid_plc_singleton-1| NIL 4005076463
+   ("" (SKEEP)
+    (("" (TYPEPRED "c")
+      (("" (LABEL "valid_c" -1)
+        (("" (EXPAND "validConfiguration?" "valid_c")
+          (("" (FLATTEN "valid_c")
+            (("" (LABEL "valid_AUTs_c" -1)
+              (("" (LABEL "disj_labels_c" -2)
+                (("" (LABEL "valid_solved_c" -3)
+                  (("" (LABEL "disj_vars_c" -4)
+                    (("" (EXPAND "valid_plc?")
+                      (("" (SPLIT +)
+                        (("1" (SKOLEM 1 ("eq1" "eq2"))
+                          (("1" (FLATTEN)
+                            (("1" (LABEL "same_label" -3)
+                              (("1"
+                                (LEMMA "all_AUTs_plc_member"
+                                 ("plc"
+                                  "(cons(c, null), null[qs_normal_conf[C_symbol]])"
+                                  "eq" "eq1"))
+                                (("1" (LABEL "A1" -1)
+                                  (("1" (ASSERT)
+                                    (("1" (SKOLEM "A1" "d1")
+                                      (("1" (FLATTEN "A1")
+                                        (("1" (LABEL "d1_is_c" -1)
+                                          (("1" (LABEL "eq1_in_d1" -2)
+                                            (("1"
+                                              (LEMMA "all_AUTs_plc_member"
+                                               ("plc"
+                                                "(cons(c, null), null[qs_normal_conf[C_symbol]])"
+                                                "eq" "eq2"))
+                                              (("1" (LABEL "A2" -1)
+                                                (("1" (ASSERT)
+                                                  (("1" (SKOLEM "A2" "d2")
+                                                    (("1" (FLATTEN "A2")
+                                                      (("1"
+                                                        (LABEL "d2_is_c" -1)
+                                                        (("1"
+                                                          (LABEL "eq2_in_d2"
+                                                                 -2)
+                                                          (("1"
+                                                            (EXPAND "member"
+                                                                    "d1_is_c")
+                                                            (("1"
+                                                              (EXPAND "member"
+                                                                      "d1_is_c")
+                                                              (("1"
+                                                                (EXPAND
+                                                                 "member"
+                                                                 "d2_is_c")
+                                                                (("1"
+                                                                  (EXPAND
+                                                                   "member"
+                                                                   "d2_is_c")
+                                                                  (("1"
+                                                                    (REPLACE
+                                                                     "d1_is_c"
+                                                                     "eq1_in_d1")
+                                                                    (("1"
+                                                                      (REPLACE
+                                                                       "d2_is_c"
+                                                                       "eq2_in_d2")
+                                                                      (("1"
+                                                                        (LEMMA
+                                                                         "member_append_l"
+                                                                         ("i"
+                                                                          "eq1"
+                                                                          "l1"
+                                                                          "c`unsolved"
+                                                                          "l2"
+                                                                          "c`solved"))
+                                                                        (("1"
+                                                                          (LEMMA
+                                                                           "member_append_r"
+                                                                           ("i"
+                                                                            "eq1"
+                                                                            "l1"
+                                                                            "c`unsolved"
+                                                                            "l2"
+                                                                            "c`solved"))
+                                                                          (("1"
+                                                                            (LEMMA
+                                                                             "member_append_l"
+                                                                             ("i"
+                                                                              "eq2"
+                                                                              "l1"
+                                                                              "c`unsolved"
+                                                                              "l2"
+                                                                              "c`solved"))
+                                                                            (("1"
+                                                                              (LEMMA
+                                                                               "member_append_r"
+                                                                               ("i"
+                                                                                "eq2"
+                                                                                "l1"
+                                                                                "c`unsolved"
+                                                                                "l2"
+                                                                                "c`solved"))
+                                                                              (("1"
+                                                                                (CASE
+                                                                                    "eq1 = eq2")
+                                                                                (("1"
+                                                                                  (ASSERT)
+                                                                                  NIL)
+                                                                                 ("2"
+                                                                                  (LEMMA
+                                                                                   "validity_label_unicity_eq"
+                                                                                   ("leq"
+                                                                                    "append(c`unsolved, c`solved)"
+                                                                                    "eq1"
+                                                                                    "eq1"
+                                                                                    "eq2"
+                                                                                    "eq2"))
+                                                                                  (("1"
+                                                                                    (GROUND)
+                                                                                    NIL)
+                                                                                   ("2"
+                                                                                    (GROUND)
+                                                                                    NIL)
+                                                                                   ("3"
+                                                                                    (GROUND)
+                                                                                    NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                         ("2" (SKOLEM 1 ("eq" "d"))
+                          (("2" (FLATTEN)
+                            (("2" (LABEL "in_dom" -1)
+                              (("2" (TYPEPRED "eq")
+                                (("2" (LABEL "eq_solved" -1)
+                                  (("2" (LABEL "eq_in_plc" -2)
+                                    (("2" (TYPEPRED "d")
+                                      (("2" (LABEL "d_valid" -1)
+                                        (("2" (LABEL "d_in" -2)
+                                          (("2" (EXPAND "append" "d_in")
+                                            (("2" (EXPAND "append" "d_in")
+                                              (("2" (EXPAND "member" "d_in")
+                                                (("2" (EXPAND "member" "d_in")
+                                                  (("2"
+                                                    (REPLACE "d_in" "in_dom")
+                                                    (("2"
+                                                      (LEMMA
+                                                       "all_AUTs_plc_member"
+                                                       ("plc"
+                                                        "(cons(c, null), null[qs_normal_conf[C_symbol]])"
+                                                        "eq" "eq"))
+                                                      (("2" (LABEL "A" -1)
+                                                        (("2" (ASSERT)
+                                                          (("2"
+                                                            (SKOLEM "A" "d1")
+                                                            (("2" (FLATTEN "A")
+                                                              (("2"
+                                                                (LABEL
+                                                                 "d1_is_c" -1)
+                                                                (("2"
+                                                                  (LABEL
+                                                                   "eq_in_d1"
+                                                                   -2)
+                                                                  (("2"
+                                                                    (EXPAND
+                                                                     "member"
+                                                                     "d1_is_c")
+                                                                    (("2"
+                                                                      (EXPAND
+                                                                       "member"
+                                                                       "d1_is_c")
+                                                                      (("2"
+                                                                        (REPLACE
+                                                                         "d1_is_c"
+                                                                         "eq_in_d1")
+                                                                        (("2"
+                                                                          (LEMMA
+                                                                           "member_append_l[antiunif_C[C_symbol].AUT]"
+                                                                           ("i"
+                                                                            "eq"
+                                                                            "l1"
+                                                                            "c`unsolved"
+                                                                            "l2"
+                                                                            "c`solved"))
+                                                                          (("2"
+                                                                            (LEMMA
+                                                                             "member_append_r[antiunif_C[C_symbol].AUT]"
+                                                                             ("i"
+                                                                              "eq"
+                                                                              "l1"
+                                                                              "c`unsolved"
+                                                                              "l2"
+                                                                              "c`solved"))
+                                                                            (("2"
+                                                                              (LEMMA
+                                                                               "AUT_member_AUT_label_in_labels"
+                                                                               ("leq"
+                                                                                "append(c`unsolved, c`solved)"
+                                                                                "eq"
+                                                                                "eq"))
+                                                                              (("2"
+                                                                                (LABEL
+                                                                                 "lbl_in_labels"
+                                                                                 -1)
+                                                                                (("2"
+                                                                                  (LEMMA
+                                                                                   "supset_dom_correct2"
+                                                                                   ("sigma"
+                                                                                    "c`substitution"))
+                                                                                  (("2"
+                                                                                    (LABEL
+                                                                                     "dom_in_supset"
+                                                                                     -1)
+                                                                                    (("2"
+                                                                                      (EXPAND
+                                                                                       "subset?"
+                                                                                       "dom_in_supset")
+                                                                                      (("2"
+                                                                                        (INST
+                                                                                         "dom_in_supset"
+                                                                                         "eq`label")
+                                                                                        (("2"
+                                                                                          (EXPAND
+                                                                                           "empty?"
+                                                                                           "disj_labels_c")
+                                                                                          (("2"
+                                                                                            (INST
+                                                                                             "disj_labels_c"
+                                                                                             "eq`label")
+                                                                                            (("2"
+                                                                                              (EXPAND
+                                                                                               "∩"
+                                                                                               "disj_labels_c")
+                                                                                              (("2"
+                                                                                                (EXPAND
+                                                                                                 "member"
+                                                                                                 "disj_labels_c")
+                                                                                                (("2"
+                                                                                                  (EXPAND
+                                                                                                   "∈"
+                                                                                                   "disj_labels_c")
+                                                                                                  (("2"
+                                                                                                    (EXPAND
+                                                                                                     "member"
+                                                                                                     "in_dom")
+                                                                                                    (("2"
+                                                                                                      (EXPAND
+                                                                                                       "member"
+                                                                                                       "dom_in_supset")
+                                                                                                      (("2"
+                                                                                                        (EXPAND
+                                                                                                         "member"
+                                                                                                         "lbl_in_labels"
+                                                                                                         2)
+                                                                                                        (("2"
+                                                                                                          (GROUND)
+                                                                                                          NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+   ((|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|AUT_member_AUT_label_in_labels| FORMULA-DECL NIL |antiunif_C| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|supset_dom_correct2| FORMULA-DECL NIL |first_order_substitution| NIL)
+    (|all_AUTs| CONST-DECL "set[AUT]" |antiunif_C| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|member_append_r| FORMULA-DECL NIL |more_list_props| |structures|)
+    (|valid_AUTs?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validity_label_unicity_eq| FORMULA-DECL NIL |antiunif_C| NIL)
+    (|member_append_l| FORMULA-DECL NIL |more_list_props| |structures|)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|all_AUTs_plc_member| FORMULA-DECL NIL |antiunif_C| NIL))
+   SHOSTAK))
+ (|singleton_plc_eta| 0
+  (|singleton_plc_eta-1| NIL 4005309743
+   ("" (SKEEP)
+    (("" (FLATTEN)
+      ((""
+        (LEMMA "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]"
+         ("cons?_var" "plc`1"))
+        (("" (LABEL "eta" -1)
+          (("" (DECOMPOSE-EQUALITY 1) (("" (ASSERT) NIL)))))))))))
+   ((|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL))
+   SHOSTAK))
+ (|vars_singleton_plc| 0
+  (|vars_singleton_plc-1| NIL 4005310248
+   ("" (SKEEP)
+    (("" (BETA)
+      (("" (LEMMA "vars_conf_C_syntactic" ("c" "c"))
+        (("" (LABEL "vars_c" -1)
+          (("" (REPLACE "vars_c" 1 :DIR RL :HIDE? T)
+            (("" (EXPAND "vars" 1 1)
+              (("" (EXPAND "vars" 1 1)
+                (("" (EXPAND "vars" 1 2)
+                  (("" (EXPAND "vars" 1 2)
+                    (("" (REWRITE "union_empty")
+                      (("" (REWRITE "union_empty") NIL)))))))))))))))))))))
+   ((|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|union_empty| FORMULA-DECL NIL |sets_lemmas| NIL)
+    (|is_finite| CONST-DECL "bool" |finite_sets| NIL)
+    (|finite_set| TYPE-EQ-DECL NIL |finite_sets| NIL)
+    (|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|vars| DEF-DECL "finite_set[variable]" |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|C_free_DecF| 0
+  (|C_free_DecF-1| NIL 4005074947
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_DecF_conf?")
+      (("" (EXPAND "match_DecF?")
+        (("" (EXPAND "match_DecF?")
+          (("" (FLATTEN)
+            (("" (EXPAND "DecF" 1)
+              (("" (ASSERT)
+                (("" (EXPAND "C_free_conf?")
+                  (("" (FLATTEN)
+                    ((""
+                      (LEMMA "list_cons_eta[antiunif.AUT]"
+                       ("cons?_var" "c!1`unsolved"))
+                      (("" (REPLACE -1 :DIR RL :HIDE? T)
+                        (("" (ASSERT)
+                          (("" (EXPAND "C_free_AUTs?")
+                            (("" (SKOSIMP)
+                              (("" (LABEL "unsolved_C_free" -6)
+                                (("" (LABEL "new_member" -8)
+                                  (("" (EXPAND "member" "new_member")
+                                    (("" (SPLIT "new_member")
+                                      (("1" (REPLACE "new_member")
+                                        (("1"
+                                          (INST "unsolved_C_free"
+                                           "car(c!1`unsolved)")
+                                          (("1"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("1" (ASSERT)
+                                              (("1" (EXPAND "C_free_AUT?")
+                                                (("1" (EXPAND "makeAUT")
+                                                  (("1" (FLATTEN)
+                                                    (("1"
+                                                      (EXPAND "C_free?"
+                                                              "unsolved_C_free")
+                                                      (("1" (GROUND)
+                                                        NIL)))))))))))))))))
+                                       ("2" (INST "unsolved_C_free" "eq!1")
+                                        (("2"
+                                          (EXPAND "member" "unsolved_C_free")
+                                          (("2" (ASSERT)
+                                            NIL)))))))))))))))))))))))))))))))))))))))))
+   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|DecF| CONST-DECL "{cp: (validConfiguration?) |
+   cons?(cp`unsolved) AND
+    cdr(c`unsolved) = cdr(cp`unsolved) AND
+     subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+      app(sym((car(c`unsolved))`lhs), variable(car(cp`unsolved)`label))
+      AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|C_free_DecP| 0
+  (|C_free_DecP-1| NIL 4005075219
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_DecP_conf?")
+      (("" (EXPAND "match_DecP?")
+        (("" (EXPAND "match_DecP?")
+          (("" (FLATTEN)
+            (("" (EXPAND "DecP" 1)
+              (("" (ASSERT)
+                (("" (EXPAND "C_free_conf?")
+                  (("" (FLATTEN)
+                    ((""
+                      (LEMMA "list_cons_eta[antiunif.AUT]"
+                       ("cons?_var" "c!1`unsolved"))
+                      (("" (REPLACE -1 :DIR RL :HIDE? T)
+                        (("" (ASSERT)
+                          (("" (EXPAND "C_free_AUTs?")
+                            (("" (SKOSIMP)
+                              (("" (LABEL "unsolved_C_free" -5)
+                                (("" (LABEL "new_member" -7)
+                                  (("" (EXPAND "member" "new_member")
+                                    (("" (EXPAND "member" "new_member")
+                                      (("" (SPLIT "new_member")
+                                        (("1" (REPLACE "new_member")
+                                          (("1"
+                                            (INST "unsolved_C_free"
+                                             "car(c!1`unsolved)")
+                                            (("1"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("1" (ASSERT)
+                                                (("1" (EXPAND "C_free_AUT?")
+                                                  (("1" (EXPAND "makeAUT")
+                                                    (("1" (FLATTEN)
+                                                      (("1"
+                                                        (EXPAND "C_free?"
+                                                                "unsolved_C_free")
+                                                        (("1" (GROUND)
+                                                          NIL)))))))))))))))))
+                                         ("2" (REPLACE "new_member")
+                                          (("2"
+                                            (INST "unsolved_C_free"
+                                             "car(c!1`unsolved)")
+                                            (("2"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("2" (ASSERT)
+                                                (("2" (EXPAND "C_free_AUT?")
+                                                  (("2" (EXPAND "makeAUT")
+                                                    (("2" (FLATTEN)
+                                                      (("2"
+                                                        (EXPAND "C_free?"
+                                                                "unsolved_C_free")
+                                                        (("2" (GROUND)
+                                                          NIL)))))))))))))))))
+                                         ("3" (INST "unsolved_C_free" "eq!1")
+                                          (("3"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("3" (ASSERT)
+                                              NIL)))))))))))))))))))))))))))))))))))))))))))
+   ((|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|DecP| CONST-DECL "{cp: (validConfiguration?) |
+        cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+    AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+    AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+          pair(variable(car(cp`unsolved)`label),
+               variable(car(cdr(cp`unsolved))`label)))
+    AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (|nonempty_finite_union2| APPLICATION-JUDGEMENT "non_empty_finite_set[nat]"
+     |max_finite_set_nat| |ints|)
+    (|nonempty_singleton_finite| APPLICATION-JUDGEMENT
+     "non_empty_finite_set[nat]" |max_finite_set_nat| |ints|)
+    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|C_free_Synt| 0
+  (|C_free_Synt-1| NIL 4005075340
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_Synt_conf?")
+      (("" (EXPAND "match_Synt?")
+        (("" (FLATTEN)
+          (("" (EXPAND "Synt" 1)
+            (("" (ASSERT)
+              (("" (EXPAND "C_free_conf?")
+                (("" (FLATTEN)
+                  ((""
+                    (LEMMA "list_cons_eta[antiunif.AUT]"
+                     ("cons?_var" "c!1`unsolved"))
+                    (("" (REPLACE -1 :DIR RL :HIDE? T)
+                      (("" (ASSERT)
+                        (("" (EXPAND "C_free_AUTs?")
+                          (("" (SKOSIMP)
+                            (("" (LABEL "unsolved_C_free" -4)
+                              (("" (LABEL "new_member" -6)
+                                (("" (INST "unsolved_C_free" "eq!1")
+                                  (("" (EXPAND "member" "unsolved_C_free")
+                                    (("" (ASSERT)
+                                      NIL)))))))))))))))))))))))))))))))))))
+   ((|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|C_free_Solve| 0
+  (|C_free_Solve-1| NIL 4005075413
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_Sol_conf?")
+      (("" (EXPAND "match_Sol?")
+        (("" (FLATTEN)
+          (("" (EXPAND "C_free_conf?" -4)
+            (("" (FLATTEN)
+              (("" (LABEL "unsolved_C_free" -4)
+                (("" (LABEL "solved_C_free" -5)
+                  ((""
+                    (LEMMA "list_cons_eta[antiunif.AUT]"
+                     ("cons?_var" "c!1`unsolved"))
+                    (("" (REPLACE -1 :DIR RL :HIDE? T)
+                      (("" (ASSERT)
+                        (("" (EXPAND "C_free_AUTs?" "unsolved_C_free")
+                          (("" (EXPAND "Solve" 1)
+                            (("" (SPLIT 1)
+                              (("1" (FLATTEN)
+                                (("1" (EXPAND "C_free_conf?" 1)
+                                  (("1" (ASSERT)
+                                    (("1" (EXPAND "C_free_AUTs?" 1)
+                                      (("1" (SKOSIMP)
+                                        (("1" (INST "unsolved_C_free" "eq!1")
+                                          (("1"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("1" (GROUND) NIL)))))))))))))))
+                               ("2" (FLATTEN)
+                                (("2" (EXPAND "C_free_conf?" 2)
+                                  (("2" (SPLIT 2)
+                                    (("1" (EXPAND "C_free_AUTs?" 1)
+                                      (("1" (SKOSIMP)
+                                        (("1" (INST "unsolved_C_free" "eq!1")
+                                          (("1"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("1" (GROUND) NIL)))))))))
+                                     ("2" (EXPAND "C_free_AUTs?" 1)
+                                      (("2" (SKOSIMP)
+                                        (("2" (EXPAND "member" -1)
+                                          (("2"
+                                            (INST "unsolved_C_free"
+                                             "car(c!1`unsolved)")
+                                            (("2"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("2"
+                                                (EXPAND "C_free_AUTs?"
+                                                        "solved_C_free")
+                                                (("2"
+                                                  (INST "solved_C_free" "eq!1")
+                                                  (("2" (GROUND)
+                                                    NIL)))))))))))))))))))))))))))))))))))))))))))))))))
+   ((|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL))
+   SHOSTAK))
+ (|C_free_antiunify| 0
+  (|C_free_antiunify-1| NIL 4005075606
+   ("" (MEASURE-INDUCT+ "size(c`unsolved)" ("c"))
+    (("" (LABEL "IH" -1)
+      (("" (EXPAND "antiunify" 1)
+        (("" (SPLIT 1)
+          (("1" (FLATTEN)
+            (("1" (CASE "match_DecF_conf?(x!1)")
+              (("1" (ASSERT)
+                (("1" (INST "IH" "DecF(x!1)")
+                  (("1" (TYPEPRED "DecF(x!1)")
+                    (("1" (LEMMA "C_free_DecF" ("c" "x!1"))
+                      (("1" (GROUND) NIL)))))))))
+               ("2" (CASE "match_DecP_conf?(x!1)")
+                (("1" (ASSERT)
+                  (("1" (INST "IH" "DecP(x!1)")
+                    (("1" (TYPEPRED "DecP(x!1)")
+                      (("1" (LEMMA "C_free_DecP" ("c" "x!1"))
+                        (("1" (GROUND) NIL)))))))))
+                 ("2" (CASE "match_Synt_conf?(x!1)")
+                  (("1" (ASSERT)
+                    (("1" (INST "IH" "Synt(x!1)")
+                      (("1" (TYPEPRED "Synt(x!1)")
+                        (("1" (LEMMA "C_free_Synt" ("c" "x!1"))
+                          (("1" (GROUND) NIL)))))))))
+                   ("2" (ASSERT)
+                    (("2" (LEMMA "antiunif.antiunify_derivability" ("c" "x!1"))
+                      (("2" (EXPAND "normal_configuration?")
+                        (("2" (ASSERT)
+                          (("2" (INST "IH" "Solve(x!1)")
+                            (("2" (TYPEPRED "Solve(x!1)")
+                              (("2" (LEMMA "C_free_Solve" ("c" "x!1"))
+                                (("2" (GROUND) NIL)))))))))))))))))))))))
+           ("2" (FLATTEN) NIL)))))))))
+   ((|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|subs| DEF-DECL "first_order_term" |first_order_substitution| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|app?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|app| ADT-CONSTRUCTOR-DECL "[[f_symbol, first_order_term] -> (app?)]"
+     |first_order_term_adt| NIL)
+    (|sym| CONST-DECL "string" |first_order_terms_properties| NIL)
+    (|DecF| CONST-DECL "{cp: (validConfiguration?) |
+   cons?(cp`unsolved) AND
+    cdr(c`unsolved) = cdr(cp`unsolved) AND
+     subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+      app(sym((car(c`unsolved))`lhs), variable(car(cp`unsolved)`label))
+      AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|antiunify_derivability| FORMULA-DECL NIL |antiunif| NIL)
+    (|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|normal_configuration?| CONST-DECL "bool" |antiunif| NIL)
+    (|DecP| CONST-DECL "{cp: (validConfiguration?) |
+        cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+    AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+    AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+          pair(variable(car(cp`unsolved)`label),
+               variable(car(cdr(cp`unsolved))`label)))
+    AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif| NIL)
+    (|pair| ADT-CONSTRUCTOR-DECL
+     "[[first_order_term, first_order_term] -> (pair?)]" |first_order_term_adt|
+     NIL)
+    (|pair?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|antiunify| DEF-DECL "(validConfiguration?)" |antiunif| NIL)
+    (|size| CONST-DECL "nat" |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|well_founded?| CONST-DECL "bool" |orders| NIL))
+   SHOSTAK))
+ (|C_free_no_DecCmmF| 0
+  (|C_free_no_DecCmmF-0| "" 4005289958
+   ("" (SKEEP)
+    (("" (EXPAND "match_DecCmmF_conf?")
+      (("" (EXPAND "match_DecCmmF?")
+        (("" (EXPAND "match_DecCmmF?")
+          (("" (EXPAND "match_DecF?")
+            (("" (EXPAND "C_free_conf?")
+              (("" (EXPAND "C_free_AUTs?")
+                (("" (FLATTEN)
+                  ((""
+                    (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                     ("cons?_var" "c`unsolved"))
+                    (("" (REPLACE -1 :DIR RL :HIDE? T)
+                      (("" (ASSERT)
+                        (("" (INST -1 "car(c`unsolved)")
+                          (("" (EXPAND "member" -1)
+                            (("" (ASSERT)
+                              (("" (EXPAND "C_free_AUT?" -1)
+                                (("" (FLATTEN)
+                                  (("" (EXPAND "C_free?" -1)
+                                    (("" (EXPAND "sym")
+                                      (("" (ASSERT)
+                                        NIL)))))))))))))))))))))))))))))))))))))
+   NIL SHOSTAK))
+ (|AUT_repeated_in_C_free| 0
+  (|AUT_repeated_in_C_free-1| NIL 4005073071
+   ("" (INDUCT "leq")
+    (("1" (SKOSIMP*) (("1" (IFF) (("1" (EXPAND "AUT_repeated_in?" 1) NIL)))))
+     ("2" (SKOSIMP*)
+      (("2" (INST -1 "eq!1")
+        (("2" (ASSERT)
+          (("2" (IFF)
+            (("2" (EXPAND "AUT_repeated_in?" 1)
+              (("2" (EXPAND "repeated_AUT?")
+                (("2" (EXPAND "C_free_AUT?" -2)
+                  (("2" (FLATTEN)
+                    (("2" (REWRITE "eq_C_C_free" 1)
+                      (("2" (REWRITE "eq_C_C_free" 1)
+                        (("2" (GROUND) NIL)))))))))))))))))))))))
+   ((|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
+    (|repeated_AUT?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|repeated_AUT?| CONST-DECL "bool" |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|AUT_repeated_in?| DEF-DECL "bool" |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|AUT_repeated_in?| DEF-DECL "bool" |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
+   SHOSTAK))
+ (|rep_AUT_in_C_free_TCC1| 0
+  (|rep_AUT_in_C_free_TCC1-1| NIL 4005069739
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "first_AUT_repeated?")
+      (("" (FLATTEN)
+        ((""
+          (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+           ("cons?_var" "leq!1"))
+          (("" (REPLACE -1 :DIR RL :HIDE? T)
+            (("" (ASSERT)
+              ((""
+                (LEMMA "AUT_repeated_in_C_free"
+                 ("eq" "car(leq!1)" "leq" "cdr(leq!1)"))
+                (("" (GROUND) NIL)))))))))))))))
+   ((|first_AUT_repeated?| CONST-DECL "bool" |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_AUT_repeated?| CONST-DECL "bool" |antiunif| NIL))
+   NIL
+   (|rep_AUT_in_C_free| SUBTYPE "leq" "(antiunif.first_AUT_repeated?)"
+    (223 67 223 70))))
+ (|rep_AUT_in_C_free| 0
+  (|rep_AUT_in_C_free-1| NIL 4005076861
+   ("" (MEASURE-INDUCT+ "length(leq)" ("leq"))
+    (("1" (LABEL "IH" -1)
+      (("1" (TYPEPRED "x!1")
+        (("1"
+          (LEMMA "antiunif_C[C_symbol].cdr_first_AUT_repeated" ("leq" "x!1"))
+          (("1" (EXPAND "rep_AUT_in" 1)
+            (("1"
+              (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+               ("cons?_var" "cdr(x!1)"))
+              (("1" (REPLACE -1 :DIR RL :HIDE? T)
+                (("1" (ASSERT)
+                  (("1"
+                    (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                     ("cons?_var" "x!1"))
+                    (("1" (REPLACE -1 :DIR RL :HIDE? T)
+                      (("1" (ASSERT)
+                        (("1" (EXPAND "repeated_AUT?")
+                          (("1" (EXPAND "C_free_AUT?")
+                            (("1" (FLATTEN)
+                              (("1" (REWRITE "eq_C_C_free")
+                                (("1" (REWRITE "eq_C_C_free")
+                                  (("1" (LIFT-IF)
+                                    (("1" (GROUND)
+                                      (("1"
+                                        (INST "IH"
+                                         "cons(car(x!1), cdr(cdr(x!1)))")
+                                        (("1" (EXPAND "length" "IH")
+                                          (("1"
+                                            (CASE
+                                                "length(cdr(x!1)) = 1 + length(cdr(cdr(x!1)))")
+                                            (("1" (GROUND) NIL)
+                                             ("2"
+                                              (LEMMA
+                                               "antiunif_C[C_symbol].cdr_first_AUT_repeated"
+                                               ("leq" "x!1"))
+                                              (("2"
+                                                (LEMMA
+                                                 "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                                                 ("cons?_var" "cdr(x!1)"))
+                                                (("2"
+                                                  (REPLACE -1 :DIR RL :HIDE? T)
+                                                  (("2" (EXPAND "length" 1 1)
+                                                    NIL)))))))))))))
+                                       ("2"
+                                        (INST "IH"
+                                         "cons(car(x!1), cdr(cdr(x!1)))")
+                                        (("2" (EXPAND "length" "IH")
+                                          (("2"
+                                            (CASE
+                                                "length(cdr(x!1)) = 1 + length(cdr(cdr(x!1)))")
+                                            (("1" (GROUND) NIL)
+                                             ("2"
+                                              (LEMMA
+                                               "antiunif_C[C_symbol].cdr_first_AUT_repeated"
+                                               ("leq" "x!1"))
+                                              (("2"
+                                                (LEMMA
+                                                 "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                                                 ("cons?_var" "cdr(x!1)"))
+                                                (("2"
+                                                  (REPLACE -1 :DIR RL :HIDE? T)
+                                                  (("2" (EXPAND "length" 1 1)
+                                                    NIL)))))))))))))))))))))))))))))))))))))))))))))))
+     ("2" (LEMMA "rep_AUT_in_C_free_TCC1" ("leq" "leq!1"))
+      (("2" (ASSERT) NIL)))))
+   ((|cdr_first_AUT_repeated| FORMULA-DECL NIL |antiunif_C| NIL)
+    (|repeated_AUT?| CONST-DECL "bool" |antiunif| NIL)
+    (|repeated_AUT?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|rep_AUT_in| DEF-DECL "AUT" |antiunif| NIL)
+    (|rep_AUT_in| DEF-DECL "AUT" |antiunif_C| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|first_AUT_repeated?| CONST-DECL "bool" |antiunif| NIL)
+    (|first_AUT_repeated?| CONST-DECL "bool" |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|well_founded?| CONST-DECL "bool" |orders| NIL))
+   SHOSTAK))
+ (|DecF_C_syntactic_TCC1| 0
+  (|DecF_C_syntactic_TCC1-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (LEMMA "valid_plc_singleton" ("c" "c")) (("" (PROPAX) NIL)))))
+   ((|match_DecCmmF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|sym| CONST-DECL "string" |first_order_terms_properties| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF_nonC_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|DecF_C_syntactic| SUBTYPE
+    "(cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])"
+    "valid_plc[C_symbol]" (229 29 229 50))))
+ (|DecF_C_syntactic_TCC2| 0
+  (|DecF_C_syntactic_TCC2-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LABEL "plc_def" -3)
+        (("" (REPLACE "plc_def" 1)
+          (("" (ASSERT)
+            (("" (EXPAND "match_DecF_nonC_conf?")
+              (("" (LEMMA "C_free_no_DecCmmF" ("c" "c"))
+                (("" (ASSERT) NIL)))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|sym| CONST-DECL "string" |first_order_terms_properties| NIL)
+    (|app| ADT-CONSTRUCTOR-DECL "[[f_symbol, first_order_term] -> (app?)]"
+     |first_order_term_adt| NIL)
+    (|app?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL))
+   NIL
+   (|DecF_C_syntactic| SUBTYPE "plc"
+    "{plc: (antiunif_C[antiunif_C_syntactic.C_symbol].valid_plc?) | booleans.AND(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?(plc`1), antiunif_C[antiunif_C_syntactic.C_symbol].match_DecF_nonC_conf?(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].car(plc`1)))}"
+    (230 45 230 48))))
+ (|DecF_C_syntactic_TCC3| 0
+  (|DecF_C_syntactic_TCC3-1| NIL 4005069739
+   ("" (SKEEP) (("" (SKEEP :PREDS? T) (("" (FLATTEN) (("" (ASSERT) NIL)))))))
+   ((|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|DecF_C_syntactic| SUBTYPE "plcp`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (231 20 231 26))))
+ (|DecF_C_syntactic_TCC4| 0
+  (|DecF_C_syntactic_TCC4-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+        (("" (LEMMA "match_DecF_C_syntactic" ("c" "c"))
+          (("" (GROUND) NIL)))))))))
+   ((|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|C_term_arg| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|DecF| CONST-DECL "{cp: (validConfiguration?) |
+   cons?(cp`unsolved) AND
+    cdr(c`unsolved) = cdr(cp`unsolved) AND
+     subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+      app(sym((car(c`unsolved))`lhs), variable(car(cp`unsolved)`label))
+      AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|DecF_C_syntactic| SUBTYPE "c" "(antiunif.match_DecF_conf?)"
+    (232 38 232 39))))
+ (|DecF_C_syntactic_TCC5| 0
+  (|DecF_C_syntactic_TCC5-1| NIL 4005309742
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+        (("" (LEMMA "match_DecF_C_syntactic" ("c" "c"))
+          (("" (LEMMA "C_free_DecF" ("c" "c"))
+            (("1" (LABEL "free_DecF" -1)
+              (("1" (ASSERT)
+                (("1" (EXPAND "C_free_conf?" "free_DecF")
+                  (("1" (FLATTEN)
+                    (("1"
+                      (LEMMA "C_free_AUTs_every_C_term"
+                       ("leq" "antiunif.DecF(c)`unsolved"))
+                      (("1"
+                        (LEMMA "C_free_AUTs_every_C_term"
+                         ("leq" "antiunif.DecF(c)`solved"))
+                        (("1" (GROUND) NIL)))))))))))))
+             ("2" (GROUND) NIL)))))))))))
+   NIL NIL
+   (|DecF_C_syntactic| SUBTYPE "antiunif.DecF(c)"
+    "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
+    (232 24 232 40))))
+ (|DecF_C_syntactic| 0
+  (|DecF_C_syntactic-1| NIL 4005077173
+   ("" (SKEEP)
+    (("" (BETA)
+      (("" (EXPAND "DecF")
+        (("" (LEMMA "vars_singleton_plc" ("c" "c"))
+          (("" (BETA)
+            (("" (LABEL "vars_eq" -1)
+              (("" (REPLACE "vars_eq" 1)
+                (("" (EXPAND "freshLabel")
+                  (("" (EXPAND "freshLabel")
+                    (("" (EXPAND "makeAUT")
+                      (("" (ASSERT) NIL)))))))))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif_C| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
+    (|DecF| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+        cons?(cp`unsolved) AND
+         cdr(c`unsolved) = cdr(cp`unsolved) AND
+          subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+           app(sym((car(c`unsolved))`lhs),
+               variable(car(cp`unsolved)`label))
+           AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|DecF| CONST-DECL "{cp: (validConfiguration?) |
+   cons?(cp`unsolved) AND
+    cdr(c`unsolved) = cdr(cp`unsolved) AND
+     subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+      app(sym((car(c`unsolved))`lhs), variable(car(cp`unsolved)`label))
+      AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL))
+   SHOSTAK))
+ (|DecP_C_syntactic_TCC1| 0
+  (|DecP_C_syntactic_TCC1-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (LEMMA "valid_plc_singleton" ("c" "c")) (("" (PROPAX) NIL)))))
+   NIL NIL
+   (|DecP_C_syntactic| SUBTYPE
+    "(cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])"
+    "valid_plc[C_symbol]" (238 29 238 50))))
+ (|DecP_C_syntactic_TCC2| 0
+  (|DecP_C_syntactic_TCC2-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LABEL "plc_def" -3)
+        (("" (REPLACE "plc_def" 1) (("" (ASSERT) NIL)))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair| ADT-CONSTRUCTOR-DECL
+     "[[first_order_term, first_order_term] -> (pair?)]" |first_order_term_adt|
+     NIL)
+    (|pair?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL))
+   NIL
+   (|DecP_C_syntactic| SUBTYPE "plc"
+    "{plc: (antiunif_C[antiunif_C_syntactic.C_symbol].valid_plc?) | booleans.AND(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?(plc`1), antiunif_C[antiunif_C_syntactic.C_symbol].match_DecP_conf?(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].car(plc`1)))}"
+    (239 45 239 48))))
+ (|DecP_C_syntactic_TCC3| 0
+  (|DecP_C_syntactic_TCC3-1| NIL 4005069739
+   ("" (SKEEP) (("" (SKEEP :PREDS? T) (("" (FLATTEN) (("" (ASSERT) NIL)))))))
+   ((|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|DecP_C_syntactic| SUBTYPE "plcp`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (240 20 240 26))))
+ (|DecP_C_syntactic_TCC4| 0
+  (|DecP_C_syntactic_TCC4-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+        (("" (LEMMA "match_DecP_C_syntactic" ("c" "c"))
+          (("" (GROUND) NIL)))))))))
+   ((|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|C_term_term1| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (|C_term_term2| FORMULA-DECL NIL |first_order_C_equality| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|DecP| CONST-DECL "{cp: (validConfiguration?) |
+        cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+    AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+    AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+          pair(variable(car(cp`unsolved)`label),
+               variable(car(cdr(cp`unsolved))`label)))
+    AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   NIL
+   (|DecP_C_syntactic| SUBTYPE "c" "(antiunif.match_DecP_conf?)"
+    (241 38 241 39))))
+ (|DecP_C_syntactic_TCC5| 0
+  (|DecP_C_syntactic_TCC5-1| NIL 4005309742
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+        (("" (LEMMA "match_DecP_C_syntactic" ("c" "c"))
+          (("" (LEMMA "C_free_DecP" ("c" "c"))
+            (("1" (LABEL "free_DecP" -1)
+              (("1" (ASSERT)
+                (("1" (EXPAND "C_free_conf?" "free_DecP")
+                  (("1" (FLATTEN)
+                    (("1"
+                      (LEMMA "C_free_AUTs_every_C_term"
+                       ("leq" "antiunif.DecP(c)`unsolved"))
+                      (("1"
+                        (LEMMA "C_free_AUTs_every_C_term"
+                         ("leq" "antiunif.DecP(c)`solved"))
+                        (("1" (GROUND) NIL)))))))))))))
+             ("2" (GROUND) NIL)))))))))))
+   NIL NIL
+   (|DecP_C_syntactic| SUBTYPE "antiunif.DecP(c)"
+    "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
+    (241 24 241 40))))
+ (|DecP_C_syntactic| 0
+  (|DecP_C_syntactic-1| NIL 4005077354
+   ("" (SKEEP)
+    (("" (BETA)
+      (("" (EXPAND "DecP")
+        (("" (LEMMA "vars_singleton_plc" ("c" "c"))
+          (("" (BETA)
+            (("" (LABEL "vars_eq" -1)
+              (("" (REPLACE "vars_eq" 1)
+                (("" (EXPAND "freshLabel")
+                  (("" (EXPAND "freshLabel")
+                    (("" (EXPAND "makeAUT")
+                      (("" (ASSERT) NIL)))))))))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
+    (|freshLabel| CONST-DECL "variable" |antiunif_C| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
+    (|DecP| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+             cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+         AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+         AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+               pair(variable(car(cp`unsolved)`label),
+                    variable(car(cdr(cp`unsolved))`label)))
+         AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif_C| NIL)
+    (|DecP| CONST-DECL "{cp: (validConfiguration?) |
+        cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+    AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+    AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+          pair(variable(car(cp`unsolved)`label),
+               variable(car(cdr(cp`unsolved))`label)))
+    AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif| NIL))
+   SHOSTAK))
+ (|Synt_C_syntactic_TCC1| 0
+  (|Synt_C_syntactic_TCC1-1| NIL 4005069739
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c!1"))
+      (("" (EXPAND "match_Synt_conf?")
+        (("" (EXPAND "match_Synt?")
+          (("" (EXPAND "match_Synt?")
+            (("" (FLATTEN)
+              ((""
+                (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                 ("cons?_var" "c!1`unsolved"))
+                (("" (REPLACE -1 :DIR RL :HIDE? T)
+                  (("" (ASSERT) NIL)))))))))))))))))
+   ((|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL))
+   NIL
+   (|Synt_C_syntactic| SUBTYPE "c" "(antiunif.match_Synt_conf?)"
+    (246 51 246 52))))
+ (|Synt_C_syntactic_TCC2| 0
+  (|Synt_C_syntactic_TCC2-1| NIL 4005069739
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_Synt_conf?")
+      (("" (EXPAND "match_Synt?")
+        (("" (FLATTEN)
+          (("" (EXPAND "Synt" 1)
+            (("" (ASSERT)
+              ((""
+                (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                 ("cons?_var" "c!1`unsolved"))
+                (("" (REPLACE -1 :DIR RL :HIDE? T)
+                  (("" (ASSERT)
+                    (("" (LEMMA "every_C_AUTs" ("leq" "c!1`solved"))
+                      (("" (LEMMA "every_C_AUTs" ("leq" "cdr(c!1`unsolved)"))
+                        (("" (GROUND) NIL)))))))))))))))))))))))
+   ((|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL))
+   NIL
+   (|Synt_C_syntactic| SUBTYPE "antiunif.Synt(c)"
+    "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
+    (246 37 246 53))))
+ (|Synt_C_syntactic| 0
+  (|Synt_C_syntactic-1| NIL 4005077422
+   ("" (SKOSIMP* :PREDS? T) (("" (EXPAND "Synt") NIL)))
+   ((|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|Solve_C_syntactic_TCC1| 0
+  (|Solve_C_syntactic_TCC1-1| NIL 4005069739
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c!1"))
+      (("" (EXPAND "match_Sol_conf?")
+        (("" (EXPAND "match_Sol?")
+          (("" (EXPAND "match_Sol?")
+            (("" (EXPAND "match_DecF?")
+              (("" (EXPAND "match_DecP?")
+                (("" (EXPAND "match_Synt?")
+                  (("" (FLATTEN)
+                    ((""
+                      (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                       ("cons?_var" "c!1`unsolved"))
+                      (("" (REPLACE -1 :DIR RL :HIDE? T)
+                        (("" (ASSERT)
+                          (("" (GROUND) NIL)))))))))))))))))))))))))
+   ((|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL))
+   NIL
+   (|Solve_C_syntactic| SUBTYPE "c" "(antiunif.match_Sol_conf?)"
+    (251 77 251 78))))
+ (|Solve_C_syntactic_TCC2| 0
+  (|Solve_C_syntactic_TCC2-1| NIL 4005069739
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "match_Sol_conf?")
+      (("" (EXPAND "match_Sol?")
+        (("" (FLATTEN)
+          (("" (EXPAND "Solve" 1)
+            (("" (ASSERT)
+              ((""
+                (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                 ("cons?_var" "c!1`unsolved"))
+                (("" (REPLACE -1 :DIR RL :HIDE? T)
+                  (("" (ASSERT)
+                    (("" (LEMMA "every_C_AUTs" ("leq" "c!1`solved"))
+                      (("" (LEMMA "every_C_AUTs" ("leq" "cdr(c!1`unsolved)"))
+                        ((""
+                          (LEMMA "every_C_AUTs"
+                           ("leq" "cons(car(c!1`unsolved), c!1`solved)"))
+                          (("" (GROUND) NIL)))))))))))))))))))))))))
+   ((|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL))
+   NIL
+   (|Solve_C_syntactic| SUBTYPE "antiunif.Solve(c)"
+    "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
+    (251 62 251 79))))
+ (|Solve_C_syntactic| 0
+  (|Solve_C_syntactic-1| NIL 4005077484
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (EXPAND "Solve")
+      (("" (EXPAND "match_Sol_conf?")
+        (("" (EXPAND "match_Sol?")
+          (("" (FLATTEN)
+            (("" (EXPAND "C_free_conf?")
+              (("" (EXPAND "C_free_AUTs?")
+                (("" (FLATTEN)
+                  ((""
+                    (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                     ("cons?_var" "c!1`unsolved"))
+                    (("" (REPLACE -1 :DIR RL :HIDE? T)
+                      (("" (ASSERT)
+                        (("" (INST -4 "car(c!1`unsolved)")
+                          (("" (EXPAND "member" -4)
+                            (("" (ASSERT)
+                              ((""
+                                (LEMMA "AUT_repeated_in_C_free"
+                                 ("eq" "car(c!1`unsolved)" "leq" "c!1`solved"))
+                                (("" (ASSERT)
+                                  ((""
+                                    (CASE
+                                        "antiunif.AUT_repeated_in?(car(c!1`unsolved), c!1`solved)")
+                                    (("1" (ASSERT)
+                                      (("1"
+                                        (LEMMA "rep_AUT_in_C_free"
+                                         ("leq"
+                                          "cons(car(c!1`unsolved), c!1`solved)"))
+                                        (("1" (ASSERT)
+                                          (("1" (REPLACE -1) NIL)))))))
+                                     ("2" (ASSERT)
+                                      NIL)))))))))))))))))))))))))))))))))))
+   ((|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif| NIL)
+    (|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|first_AUT_repeated?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|AUT_repeated_in?| DEF-DECL "bool" |antiunif| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|C_free_car_DecF_TCC1| 0
+  (|C_free_car_DecF_TCC1-1| NIL 4005081657 ("" (SUBTYPE-TCC) NIL) NIL NIL
+   (|C_free_car_DecF| SUBTYPE "plc`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (262 23 262 28))))
+ (|C_free_car_DecF_TCC2| 0
+  (|C_free_car_DecF_TCC2-1| NIL 4005081657
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (TYPEPRED "antiunif_C[C_symbol].DecF(plc!1)") NIL)))
+   ((|match_DecF_nonC_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|app?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|app| ADT-CONSTRUCTOR-DECL "[[f_symbol, first_order_term] -> (app?)]"
+     |first_order_term_adt| NIL)
+    (|sym| CONST-DECL "string" |first_order_terms_properties| NIL)
+    (|DecF| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+        cons?(cp`unsolved) AND
+         cdr(c`unsolved) = cdr(cp`unsolved) AND
+          subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+           app(sym((car(c`unsolved))`lhs),
+               variable(car(cp`unsolved)`label))
+           AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL))
+   NIL
+   (|C_free_car_DecF| SUBTYPE "antiunif_C[C_symbol].DecF(plc)`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (263 25 263 57))))
+ (|C_free_car_DecF| 0
+  (|C_free_car_DecF-1| NIL 4005082013
+   ("" (SKEEP :PREDS? T)
+    (("" (EXPAND "match_DecF_nonC_conf?")
+      (("" (EXPAND "match_DecF_conf?")
+        (("" (EXPAND "match_DecF?")
+          (("" (EXPAND "match_DecF?")
+            (("" (FLATTEN)
+              (("" (EXPAND "DecF" 2)
+                (("" (ASSERT)
+                  (("" (EXPAND "C_free_conf?")
+                    (("" (FLATTEN)
+                      ((""
+                        (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                         ("cons?_var" "car(plc`1)`unsolved"))
+                        (("" (REPLACE -1 :DIR RL :HIDE? T)
+                          (("" (ASSERT)
+                            (("" (EXPAND "C_free_AUTs?")
+                              (("" (SKOSIMP)
+                                (("" (LABEL "unsolved_C_free" -7)
+                                  (("" (LABEL "new_member" -9)
+                                    (("" (EXPAND "member" "new_member")
+                                      (("" (SPLIT "new_member")
+                                        (("1" (REPLACE "new_member")
+                                          (("1"
+                                            (INST "unsolved_C_free"
+                                             "car(car(plc`1)`unsolved)")
+                                            (("1"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("1" (ASSERT)
+                                                (("1" (EXPAND "C_free_AUT?")
+                                                  (("1" (EXPAND "makeAUT")
+                                                    (("1" (FLATTEN)
+                                                      (("1"
+                                                        (EXPAND "C_free?"
+                                                                "unsolved_C_free")
+                                                        (("1" (GROUND)
+                                                          NIL)))))))))))))))))
+                                         ("2" (INST "unsolved_C_free" "eq!1")
+                                          (("2"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("2" (ASSERT)
+                                              NIL)))))))))))))))))))))))))))))))))))))))))))
+   ((|match_DecF_nonC_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|DecF| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+        cons?(cp`unsolved) AND
+         cdr(c`unsolved) = cdr(cp`unsolved) AND
+          subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+           app(sym((car(c`unsolved))`lhs),
+               variable(car(cp`unsolved)`label))
+           AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|C_free_car_DecP_TCC1| 0
+  (|C_free_car_DecP_TCC1-1| NIL 4005081657 ("" (SUBTYPE-TCC) NIL) NIL NIL
+   (|C_free_car_DecP| SUBTYPE "plc`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (268 23 268 28))))
+ (|C_free_car_DecP_TCC2| 0
+  (|C_free_car_DecP_TCC2-1| NIL 4005081657
+   ("" (SKOSIMP* :PREDS? T)
+    (("" (TYPEPRED "antiunif_C[C_symbol].DecP(plc!1)") NIL)))
+   ((|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|pair?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|pair| ADT-CONSTRUCTOR-DECL
+     "[[first_order_term, first_order_term] -> (pair?)]" |first_order_term_adt|
+     NIL)
+    (|DecP| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+             cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+         AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+         AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+               pair(variable(car(cp`unsolved)`label),
+                    variable(car(cdr(cp`unsolved))`label)))
+         AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif_C| NIL))
+   NIL
+   (|C_free_car_DecP| SUBTYPE "antiunif_C[C_symbol].DecP(plc)`1"
+    "(list_adt[(antiunif_C[antiunif_C_syntactic.C_symbol].validConfiguration?)].cons?)"
+    (269 25 269 57))))
+ (|C_free_car_DecP| 0
+  (|C_free_car_DecP-1| NIL 4005082161
+   ("" (SKEEP :PREDS? T)
+    (("" (EXPAND "match_DecP_conf?")
+      (("" (EXPAND "match_DecP?")
+        (("" (EXPAND "match_DecP?")
+          (("" (FLATTEN)
+            (("" (EXPAND "DecP" 1)
+              (("" (ASSERT)
+                (("" (EXPAND "C_free_conf?")
+                  (("" (FLATTEN)
+                    ((""
+                      (LEMMA "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                       ("cons?_var" "car(plc`1)`unsolved"))
+                      (("" (REPLACE -1 :DIR RL :HIDE? T)
+                        (("" (ASSERT)
+                          (("" (EXPAND "C_free_AUTs?")
+                            (("" (SKOSIMP)
+                              (("" (LABEL "unsolved_C_free" -6)
+                                (("" (LABEL "new_member" -8)
+                                  (("" (EXPAND "member" "new_member")
+                                    (("" (EXPAND "member" "new_member")
+                                      (("" (SPLIT "new_member")
+                                        (("1" (REPLACE "new_member")
+                                          (("1"
+                                            (INST "unsolved_C_free"
+                                             "car(car(plc`1)`unsolved)")
+                                            (("1"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("1" (ASSERT)
+                                                (("1" (EXPAND "C_free_AUT?")
+                                                  (("1" (EXPAND "makeAUT")
+                                                    (("1" (FLATTEN)
+                                                      (("1"
+                                                        (EXPAND "C_free?"
+                                                                "unsolved_C_free")
+                                                        (("1" (GROUND)
+                                                          NIL)))))))))))))))))
+                                         ("2" (REPLACE "new_member")
+                                          (("2"
+                                            (INST "unsolved_C_free"
+                                             "car(car(plc`1)`unsolved)")
+                                            (("2"
+                                              (EXPAND "member"
+                                                      "unsolved_C_free")
+                                              (("2" (ASSERT)
+                                                (("2" (EXPAND "C_free_AUT?")
+                                                  (("2" (EXPAND "makeAUT")
+                                                    (("2" (FLATTEN)
+                                                      (("2"
+                                                        (EXPAND "C_free?"
+                                                                "unsolved_C_free")
+                                                        (("2" (GROUND)
+                                                          NIL)))))))))))))))))
+                                         ("3" (INST "unsolved_C_free" "eq!1")
+                                          (("3"
+                                            (EXPAND "member" "unsolved_C_free")
+                                            (("3" (ASSERT)
+                                              NIL)))))))))))))))))))))))))))))))))))))))))))
+   ((|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|DecP| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+             cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+         AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+         AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+               pair(variable(car(cp`unsolved)`label),
+                    variable(car(cdr(cp`unsolved))`label)))
+         AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nonempty_singleton_finite| APPLICATION-JUDGEMENT
+     "non_empty_finite_set[nat]" |max_finite_set_nat| |ints|)
+    (|nonempty_finite_union2| APPLICATION-JUDGEMENT "non_empty_finite_set[nat]"
+     |max_finite_set_nat| |ints|)
+    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|length_cdr_confs| 0
+  (|length_cdr_confs-1| NIL 4005082285
+   ("" (SKEEP) (("" (EXPAND "length" 1 1) (("" (ASSERT) NIL))))) NIL SHOSTAK))
+ (|antiunifyC_syntactic_equivalence_TCC1| 0
+  (|antiunifyC_syntactic_equivalence_TCC1-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (LEMMA "valid_plc_singleton" ("c" "c")) (("" (PROPAX) NIL)))))
+   ((|antiunify| DEF-DECL "(validConfiguration?)" |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL
+   (|antiunifyC_syntactic_equivalence| SUBTYPE
+    "(cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])"
+    "valid_plc[C_symbol]" (298 29 298 50))))
+ (|antiunifyC_syntactic_equivalence_TCC2| 0
+  (|antiunifyC_syntactic_equivalence_TCC2-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+        (("" (LEMMA "C_free_antiunify" ("c" "c"))
+          (("" (LABEL "free_au" -1)
+            (("" (ASSERT)
+              (("" (EXPAND "C_free_conf?" "free_au")
+                (("" (FLATTEN)
+                  ((""
+                    (LEMMA "C_free_AUTs_every_C_term"
+                     ("leq" "antiunify(c)`unsolved"))
+                    ((""
+                      (LEMMA "C_free_AUTs_every_C_term"
+                       ("leq" "antiunify(c)`solved"))
+                      (("" (GROUND) NIL)))))))))))))))))))))
+   NIL NIL
+   (|antiunifyC_syntactic_equivalence| SUBTYPE "antiunify(c)"
+    "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
+    (299 40 299 52))))
+ (|antiunifyC_syntactic_equivalence_TCC3| 0
+  (|antiunifyC_syntactic_equivalence_TCC3-1| NIL 4005309742
+   ("" (SKEEP) (("" (EXPAND "every" 1) NIL))) NIL NIL
+   (|antiunifyC_syntactic_equivalence| SUBTYPE "null[(validConfiguration?)]"
+    "list_adt[[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]].list"
+    (299 54 299 58))))
+ (|antiunifyC_syntactic_equivalence| 0
+  (|antiunifyC_syntactic_equivalence-0| "" 4005290180
+   ("" (MEASURE-INDUCT+ "size(c`unsolved)" ("c"))
+    (("1" (LABEL "IH" -1)
+      (("1" (LABEL "free_x" -2)
+        (("1" (LABEL "goal" 1)
+          (("1" (CASE "cons?(x!1`unsolved)")
+            (("1" (LEMMA "C_free_no_DecCmmF" ("c" "x!1"))
+              (("1" (LABEL "no_cmm" -1)
+                (("1" (CASE "antiunif_C[C_symbol].match_DecF_conf?(x!1)")
+                  (("1" (LEMMA "DecF_C_syntactic" ("c" "x!1"))
+                    (("1" (BETA)
+                      (("1" (LABEL "step" -1)
+                        (("1" (ASSERT)
+                          (("1" (EXPAND "antiunifyC" "goal")
+                            (("1" (EXPAND "antiunify" "goal")
+                              (("1" (ASSERT)
+                                (("1"
+                                  (NAME-REPLACE "plcp"
+                                   "antiunif_C[C_symbol].DecF(cons(x!1, null), null)")
+                                  (("1" (FLATTEN "step")
+                                    (("1" (LABEL "car_eq" -3)
+                                      (("1" (TYPEPRED "plcp")
+                                        (("1" (LABEL "plcp_type" -1)
+                                          (("1"
+                                            (LEMMA "singleton_plc_eta"
+                                             ("plc" "plcp"))
+                                            (("1" (LABEL "eta" -1)
+                                              (("1"
+                                                (LEMMA "match_DecF_C_syntactic"
+                                                 ("c" "x!1"))
+                                                (("1" (LABEL "match_eq" -1)
+                                                  (("1"
+                                                    (REPLACE "match_eq" "goal"
+                                                             :DIR RL)
+                                                    (("1"
+                                                      (LEMMA
+                                                       "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                                                       ("cons?_var"
+                                                        "x!1`unsolved"))
+                                                      (("1"
+                                                        (LABEL "uns_eta" -1)
+                                                        (("1"
+                                                          (REPLACE "uns_eta"
+                                                                   "goal" :DIR
+                                                                   RL)
+                                                          (("1" (ASSERT)
+                                                            (("1"
+                                                              (REPLACE "eta"
+                                                                       "goal")
+                                                              (("1"
+                                                                (REPLACE
+                                                                 "car_eq"
+                                                                 "goal" :DIR
+                                                                 RL)
+                                                                (("1"
+                                                                  (INST "IH"
+                                                                   "car(plcp`1)")
+                                                                  (("1"
+                                                                    (LEMMA
+                                                                     "C_free_DecF"
+                                                                     ("c"
+                                                                      "x!1"))
+                                                                    (("1"
+                                                                      (ASSERT)
+                                                                      NIL)))))))))))))))))))))))))))))))))))))))))))))))))))
+                   ("2" (CASE "antiunif_C[C_symbol].match_DecP_conf?(x!1)")
+                    (("1" (LEMMA "DecP_C_syntactic" ("c" "x!1"))
+                      (("1" (BETA)
+                        (("1" (LABEL "step" -1)
+                          (("1" (ASSERT)
+                            (("1" (EXPAND "antiunifyC" "goal")
+                              (("1" (EXPAND "antiunify" "goal")
+                                (("1" (ASSERT)
+                                  (("1"
+                                    (NAME-REPLACE "plcp"
+                                     "antiunif_C[C_symbol].DecP(cons(x!1, null), null)")
+                                    (("1" (FLATTEN "step")
+                                      (("1" (LABEL "car_eq" -3)
+                                        (("1" (TYPEPRED "plcp")
+                                          (("1" (LABEL "plcp_type" -1)
+                                            (("1"
+                                              (LEMMA "singleton_plc_eta"
+                                               ("plc" "plcp"))
+                                              (("1" (LABEL "eta" -1)
+                                                (("1"
+                                                  (LEMMA
+                                                   "match_DecF_C_syntactic"
+                                                   ("c" "x!1"))
+                                                  (("1" (LABEL "matchF_eq" -1)
+                                                    (("1"
+                                                      (REPLACE "matchF_eq"
+                                                               "goal" :DIR RL)
+                                                      (("1"
+                                                        (LEMMA
+                                                         "match_DecP_C_syntactic"
+                                                         ("c" "x!1"))
+                                                        (("1"
+                                                          (LABEL "match_eq" -1)
+                                                          (("1"
+                                                            (REPLACE "match_eq"
+                                                                     "goal"
+                                                                     :DIR RL)
+                                                            (("1"
+                                                              (LEMMA
+                                                               "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                                                               ("cons?_var"
+                                                                "x!1`unsolved"))
+                                                              (("1"
+                                                                (LABEL
+                                                                 "uns_eta" -1)
+                                                                (("1"
+                                                                  (REPLACE
+                                                                   "uns_eta"
+                                                                   "goal" :DIR
+                                                                   RL)
+                                                                  (("1"
+                                                                    (ASSERT)
+                                                                    (("1"
+                                                                      (REPLACE
+                                                                       "eta"
+                                                                       "goal")
+                                                                      (("1"
+                                                                        (REPLACE
+                                                                         "car_eq"
+                                                                         "goal"
+                                                                         :DIR
+                                                                         RL)
+                                                                        (("1"
+                                                                          (INST
+                                                                           "IH"
+                                                                           "car(plcp`1)")
+                                                                          (("1"
+                                                                            (LEMMA
+                                                                             "C_free_DecP"
+                                                                             ("c"
+                                                                              "x!1"))
+                                                                            (("1"
+                                                                              (ASSERT)
+                                                                              NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                     ("2" (EXPAND "antiunifyC" "goal")
+                      (("2" (EXPAND "antiunify" "goal")
+                        (("2"
+                          (LEMMA "validConfiguration_C_syntactic" ("c" "x!1"))
+                          (("2" (LEMMA "match_DecF_C_syntactic" ("c" "x!1"))
+                            (("2" (LABEL "matchF_eq" -1)
+                              (("2" (REPLACE "matchF_eq" "goal" :DIR RL)
+                                (("2"
+                                  (LEMMA "match_DecP_C_syntactic" ("c" "x!1"))
+                                  (("2" (LABEL "matchP_eq" -1)
+                                    (("2" (REPLACE "matchP_eq" "goal" :DIR RL)
+                                      (("2"
+                                        (LEMMA "match_Synt_C_syntactic"
+                                         ("c" "x!1"))
+                                        (("2" (LABEL "matchS_eq" -1)
+                                          (("2"
+                                            (REPLACE "matchS_eq" "goal" :DIR
+                                                     RL)
+                                            (("2"
+                                              (LEMMA
+                                               "list_cons_eta[antiunif_C[C_symbol].AUT]"
+                                               ("cons?_var" "x!1`unsolved"))
+                                              (("2" (LABEL "uns_eta" -1)
+                                                (("2"
+                                                  (REPLACE "uns_eta" "goal"
+                                                           :DIR RL)
+                                                  (("2" (ASSERT)
+                                                    (("2"
+                                                      (CASE
+                                                          "antiunif_C[C_symbol].match_Synt_conf?(x!1)")
+                                                      (("1"
+                                                        (TYPEPRED
+                                                         "antiunif_C[C_symbol].Synt(x!1)")
+                                                        (("1"
+                                                          (LEMMA
+                                                           "Synt_C_syntactic"
+                                                           ("c" "x!1"))
+                                                          (("1"
+                                                            (LABEL "step_eq"
+                                                                   -1)
+                                                            (("1"
+                                                              (REPLACE
+                                                               "step_eq" "goal"
+                                                               :DIR RL)
+                                                              (("1"
+                                                                (INST "IH"
+                                                                 "antiunif_C[C_symbol].Synt(x!1)")
+                                                                (("1"
+                                                                  (LEMMA
+                                                                   "C_free_Synt"
+                                                                   ("c" "x!1"))
+                                                                  (("1"
+                                                                    (ASSERT)
+                                                                    NIL)))))))))))))
+                                                       ("2"
+                                                        (LEMMA
+                                                         "antiunif_C[C_symbol].antiunify_derivability"
+                                                         ("c" "x!1"))
+                                                        (("2"
+                                                          (EXPAND
+                                                           "normal_configuration?")
+                                                          (("2" (ASSERT)
+                                                            (("2"
+                                                              (TYPEPRED
+                                                               "antiunif_C[C_symbol].Solve(x!1)")
+                                                              (("2"
+                                                                (LEMMA
+                                                                 "Solve_C_syntactic"
+                                                                 ("c" "x!1"))
+                                                                (("2"
+                                                                  (LABEL
+                                                                   "step_eq"
+                                                                   -1)
+                                                                  (("2"
+                                                                    (ASSERT)
+                                                                    (("2"
+                                                                      (REPLACE
+                                                                       "step_eq"
+                                                                       "goal"
+                                                                       :DIR RL)
+                                                                      (("2"
+                                                                        (INST
+                                                                         "IH"
+                                                                         "antiunif_C[C_symbol].Solve(x!1)")
+                                                                        (("2"
+                                                                          (LEMMA
+                                                                           "C_free_Solve"
+                                                                           ("c"
+                                                                            "x!1"))
+                                                                          (("2"
+                                                                            (ASSERT)
+                                                                            NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+             ("2" (EXPAND "antiunifyC" "goal")
+              (("2" (EXPAND "antiunifyC" "goal")
+                (("2" (EXPAND "antiunify" "goal")
+                  (("2"
+                    (LEMMA "list_null_extensionality[antiunif_C[C_symbol].AUT]"
+                     ("null?_var" "x!1`unsolved" "null?_var2"
+                      "null[antiunif_C[C_symbol].AUT]"))
+                    (("1" (LABEL "uns_null" -1)
+                      (("1" (REPLACE "uns_null") (("1" (ASSERT) NIL)))))
+                     ("2" (ASSERT) NIL)))))))))))))))))
+     ("2" (EXPAND "every" 1) NIL)
+     ("3" (LEMMA "antiunifyC_syntactic_equivalence_TCC2" ("c" "c!1"))
+      (("3" (ASSERT) NIL)))
+     ("4" (SKEEP)
+      (("4" (LEMMA "validConfiguration_C_syntactic" ("c" "c!1"))
+        (("4" (ASSERT) NIL)))))
+     ("5" (LEMMA "valid_plc_singleton" ("c" "c!1")) (("5" (PROPAX) NIL)))))
+   NIL SHOSTAK))
+ (|antiunifyC_syntactic_components_TCC1| 0
+  (|antiunifyC_syntactic_components_TCC1-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LABEL "plc_def" -2)
+        (("" (REPLACE "plc_def" 1)
+          (("" (LEMMA "antiunifyC_syntactic_equivalence" ("c" "c"))
+            (("" (BETA) (("" (ASSERT) NIL)))))))))))))
+   ((|antiunify_final_nonempty| FORMULA-DECL NIL |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL
+   (|antiunifyC_syntactic_components| SUBTYPE "antiunifyC[C_symbol](plc)`2"
+    "(list_adt[qs_normal_conf[C_symbol]].cons?)" (307 21 307 38))))
+ (|antiunifyC_syntactic_components_TCC2| 0
+  (|antiunifyC_syntactic_components_TCC2-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LABEL "sc_def" -4)
+        (("" (REPLACE "sc_def" 1)
+          (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+            (("" (LEMMA "C_free_antiunify" ("c" "c"))
+              (("" (LABEL "free_au" -1)
+                (("" (ASSERT)
+                  (("" (EXPAND "C_free_conf?" "free_au")
+                    (("" (FLATTEN)
+                      ((""
+                        (LEMMA "C_free_AUTs_every_C_term"
+                         ("leq" "antiunify(c)`unsolved"))
+                        (("" (ASSERT) NIL)))))))))))))))))))))))
+   ((|antiunify| DEF-DECL "(validConfiguration?)" |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL
+   (|antiunifyC_syntactic_components| SUBTYPE "sc`unsolved"
+    "list_adt[AUT[C_symbol]].list" (308 24 308 35))))
+ (|antiunifyC_syntactic_components_TCC3| 0
+  (|antiunifyC_syntactic_components_TCC3-1| NIL 4005069739
+   ("" (SKEEP)
+    (("" (SKEEP)
+      (("" (LABEL "sc_def" -4)
+        (("" (REPLACE "sc_def" 1)
+          (("" (LEMMA "validConfiguration_C_syntactic" ("c" "c"))
+            (("" (LEMMA "C_free_antiunify" ("c" "c"))
+              (("" (LABEL "free_au" -1)
+                (("" (ASSERT)
+                  (("" (EXPAND "C_free_conf?" "free_au")
+                    (("" (FLATTEN)
+                      ((""
+                        (LEMMA "C_free_AUTs_every_C_term"
+                         ("leq" "antiunify(c)`solved"))
+                        (("" (ASSERT) NIL)))))))))))))))))))))))
+   ((|antiunify| DEF-DECL "(validConfiguration?)" |antiunif| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
+   NIL
+   (|antiunifyC_syntactic_components| SUBTYPE "sc`solved"
+    "list_adt[AUT[C_symbol]].list" (309 22 309 31))))
+ (|antiunifyC_syntactic_components| 0
+  (|antiunifyC_syntactic_components-1| NIL 4005081474
+   ("" (SKEEP)
+    (("" (BETA)
+      (("" (LEMMA "antiunifyC_syntactic_equivalence" ("c" "c"))
+        (("" (BETA)
+          (("" (LABEL "equiv" -1)
+            (("" (ASSERT)
+              (("" (FLATTEN "equiv")
+                (("" (LABEL "final_eq" -2)
+                  (("" (REPLACE "final_eq" 1)
+                    (("" (ASSERT) NIL)))))))))))))))))))
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK)))
+

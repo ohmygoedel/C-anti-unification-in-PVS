@@ -1,0 +1,929 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%  Conservativity of anti-unification modulo C over syntactic  %%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mariano Miguel Moscato      AMA/NASA LaRC Formal Methods
+% Maria Julia Dias Lima       Universidade de Brasilia
+% Marcos Mercandeli Rodrigues Universidade de Brasilia
+% Temur Kutsia                RISC/Johannes Kepler Universitaet Linz
+% Thaynara Arielly de Lima    Universidade Federal de Goias
+% Mauricio Ayala-Rincon       Universidade de Brasilia
+%
+%    Last modified 3rd December, 2026
+%
+% Extensional equivalence between antiunifyC (antiunif_C) and the
+% syntactic algorithm antiunify (antiunif): when no commutative symbol
+% occurs in the AUTs of the input, antiunifyC does not branch, its
+% repetition test modulo C coincides with syntactic repetition, and it
+% chooses exactly the same fresh labels as antiunify. Hence, on the
+% initial pair of lists built from a single configuration c, antiunifyC
+% returns exactly one final configuration: antiunify(c).
+%
+% NOTE: antiunif.pvs must be in this context (the directory of
+% antiunif_C.pvs), so that both algorithms share the same theories
+% first_order_terms and first_order_substitution, and hence the same
+% type of first-order terms.
+%
+% Convention: unproved formulas are stated as CONJECTUREs; each one is
+% renamed LEMMA (or THEOREM/COROLLARY) only after its proof is complete.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+antiunif_C_syntactic[(IMPORTING first_order_substitution)
+                     C_symbol: PRED[f_symbol]]: THEORY
+BEGIN
+
+  IMPORTING antiunif, antiunif_C[C_symbol]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Absence of commutative symbols
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% No commutative symbol occurs in t
+  C_free?(t: first_order_term): RECURSIVE bool =
+    CASES t OF
+      const(a): TRUE,
+      variable(X): TRUE,
+      unit: TRUE,
+      pair(t1, t2): C_free?(t1) AND C_free?(t2),
+      app(f, u): NOT C_symbol(f) AND C_free?(u)
+    ENDCASES
+  MEASURE t BY <<
+
+% C-free terms are C-terms
+  C_free_C_term: LEMMA
+    FORALL (t: first_order_term): C_free?(t) IMPLIES C_term?(t)
+
+% On C-free terms, equality modulo C is syntactic equality
+  eq_C_C_free: LEMMA
+    FORALL (s, t: C_term): C_free?(s) IMPLIES eq_C(s, t) = (s = t)
+
+% Lifting to AUTs, lists of AUTs and configurations. The substitution of
+% a configuration is not constrained: neither algorithm inspects it.
+  C_free_AUT?(eq: antiunif.AUT): bool = C_free?(eq`lhs) AND C_free?(eq`rhs)
+
+  C_free_AUTs?(leq: antiunif.List_AUT): bool =
+    FORALL (eq: antiunif.AUT): member(eq, leq) IMPLIES C_free_AUT?(eq)
+
+  C_free_conf?(c: antiunif.Configuration): bool =
+    C_free_AUTs?(c`unsolved) AND C_free_AUTs?(c`solved)
+
+% A list of configurations contains no commutative symbol
+  C_free_confs?(l: list[(antiunif_C[C_symbol].validConfiguration?)]): bool =
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      member(c, l) IMPLIES C_free_conf?(c)
+
+  C_free_confs_cons: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?),
+            l: list[(antiunif_C[C_symbol].validConfiguration?)]):
+      C_free_confs?(cons(c, l)) = (C_free_conf?(c) AND C_free_confs?(l))
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Valid configurations modulo C are valid syntactic configurations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Non-repetition modulo C implies syntactic non-repetition, since eq_C
+% is reflexive; the other conditions have the same definitions.
+
+% Functions on lists of AUTs modulo C agree with their syntactic versions
+  append_AUTs_C_syntactic: LEMMA
+    FORALL (l1, l2: list[antiunif_C[C_symbol].AUT]):
+      append[antiunif_C[C_symbol].AUT](l1, l2) = append[antiunif.AUT](l1, l2)
+
+% Every AUT of a list of AUTs modulo C has C-terms as sides
+  every_C_AUTs: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      every(LAMBDA (t: antiunif.AUT): C_term?(t`lhs) AND C_term?(t`rhs))(leq)
+
+% The sides of the AUTs of a C-free list of AUTs are C-terms
+  C_free_AUTs_every_C_term: LEMMA
+    FORALL (leq: antiunif.List_AUT):
+      C_free_AUTs?(leq) IMPLIES
+        every(LAMBDA (t: antiunif.AUT): C_term?(t`lhs) AND C_term?(t`rhs))(leq)
+
+  length_AUTs_C_syntactic: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      length[antiunif_C[C_symbol].AUT](leq) = length[antiunif.AUT](leq)
+
+  vars_AUTs_C_syntactic: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      antiunif_C[C_symbol].vars(leq) = antiunif.vars(leq)
+
+  labels_AUTs_C_syntactic: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      antiunif_C[C_symbol].labels(leq) = antiunif.labels(leq)
+
+  allSolvedAUTs_C_syntactic: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      antiunif_C[C_symbol].allSolvedAUTs?(leq) = antiunif.allSolvedAUTs?(leq)
+
+% Syntactic repetition implies repetition modulo C (eq_C is reflexive)
+  AUT_repeated_in_syn_C: LEMMA
+    FORALL (eq: antiunif_C[C_symbol].AUT, leq: list[antiunif_C[C_symbol].AUT]):
+      antiunif.AUT_repeated_in?(eq, leq) IMPLIES
+        antiunif_C[C_symbol].AUT_repeated_in?(eq, leq)
+
+  nonrepeated_C_syntactic: LEMMA
+    FORALL (leq: list[antiunif_C[C_symbol].AUT]):
+      antiunif_C[C_symbol].nonrepeated?(leq) IMPLIES antiunif.nonrepeated?(leq)
+
+  validConfiguration_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif.validConfiguration?(c)
+
+% A configuration modulo C matches a rule exactly when it matches the same
+% syntactic rule (the AUT classifiers have the same definitions in both
+% theories). Stated as equalities so that they can be used for rewriting.
+  match_DecF_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif_C[C_symbol].match_DecF_conf?(c) = antiunif.match_DecF_conf?(c)
+
+  match_DecP_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif_C[C_symbol].match_DecP_conf?(c) = antiunif.match_DecP_conf?(c)
+
+  match_Synt_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif_C[C_symbol].match_Synt_conf?(c) = antiunif.match_Synt_conf?(c)
+
+  match_Sol_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif_C[C_symbol].match_Sol_conf?(c) = antiunif.match_Sol_conf?(c)
+
+% Set of variables of a configuration: the same in both theories
+  vars_conf_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      antiunif_C[C_symbol].vars(c) = antiunif.vars(c)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Initial pair of lists of configurations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% An anti-unification problem is given to antiunifyC as one configuration
+% to process and no final configuration: the pair (cons(c, null), null),
+% written with a LET in the statements below.
+
+  valid_plc_singleton: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      valid_plc?((cons(c, null), null))
+
+% A valid pair with exactly one configuration to process and no final
+% configuration is the initial pair of that configuration
+  singleton_plc_eta: LEMMA
+    FORALL (plc: valid_plc):
+      cons?(plc`1) AND null?(cdr(plc`1)) AND null?(plc`2) IMPLIES
+        plc = (cons(car(plc`1), null), null)
+
+% The fresh labels of antiunifyC are chosen outside the variables of the
+% initial pair, the same set used by antiunify on c.
+  vars_singleton_plc: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      LET plc: pair_lc = (cons(c, null), null) IN
+        antiunif_C[C_symbol].vars(plc) = antiunif.vars(c)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The syntactic algorithm preserves the absence of commutative symbols
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+  C_free_DecF: LEMMA
+    FORALL (c: (antiunif.match_DecF_conf?)):
+      C_free_conf?(c) IMPLIES C_free_conf?(antiunif.DecF(c))
+
+  C_free_DecP: LEMMA
+    FORALL (c: (antiunif.match_DecP_conf?)):
+      C_free_conf?(c) IMPLIES C_free_conf?(antiunif.DecP(c))
+
+  C_free_Synt: LEMMA
+    FORALL (c: (antiunif.match_Synt_conf?)):
+      C_free_conf?(c) IMPLIES C_free_conf?(antiunif.Synt(c))
+
+  C_free_Solve: LEMMA
+    FORALL (c: (antiunif.match_Sol_conf?)):
+      C_free_conf?(c) IMPLIES C_free_conf?(antiunif.Solve(c))
+
+  C_free_antiunify: LEMMA
+    FORALL (c: (antiunif.validConfiguration?)):
+      C_free_conf?(c) IMPLIES C_free_conf?(antiunify(c))
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Step-by-step correspondence on C-free configurations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% The commutative decomposition never applies
+  C_free_no_DecCmmF: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      C_free_conf?(c) IMPLIES NOT antiunif_C[C_symbol].match_DecCmmF_conf?(c)
+
+% Repetition modulo C of a C-free AUT is syntactic repetition
+  AUT_repeated_in_C_free: LEMMA
+    FORALL (eq: antiunif_C[C_symbol].AUT, leq: list[antiunif_C[C_symbol].AUT]):
+      C_free_AUT?(eq) IMPLIES
+        antiunif_C[C_symbol].AUT_repeated_in?(eq, leq) =
+         antiunif.AUT_repeated_in?(eq, leq)
+
+  rep_AUT_in_C_free: LEMMA
+    FORALL (leq: (antiunif_C[C_symbol].first_AUT_repeated?)):
+      C_free_AUT?(car(leq)) IMPLIES
+        antiunif_C[C_symbol].rep_AUT_in(leq) = antiunif.rep_AUT_in(leq)
+
+% Decompose-Function
+  DecF_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES
+        LET plc: valid_plc = (cons(c, null), null),
+            plcp = antiunif_C[C_symbol].DecF(plc) IN
+          null?(cdr(plcp`1)) AND null?(plcp`2) AND
+          car(plcp`1) = antiunif.DecF(c)
+
+% Decompose-Pairs
+  DecP_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES
+        LET plc: valid_plc = (cons(c, null), null),
+            plcp = antiunif_C[C_symbol].DecP(plc) IN
+          null?(cdr(plcp`1)) AND null?(plcp`2) AND
+          car(plcp`1) = antiunif.DecP(c)
+
+% Syntactic
+  Synt_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].match_Synt_conf?)):
+      antiunif_C[C_symbol].Synt(c) = antiunif.Synt(c)
+
+% Solve (repeated and non-repeated)
+  Solve_C_syntactic: LEMMA
+    FORALL (c: (antiunif_C[C_symbol].match_Sol_conf?)):
+      C_free_conf?(c) IMPLIES antiunif_C[C_symbol].Solve(c) = antiunif.Solve(c)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Absence of commutative symbols in pairs of lists of configurations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The first configuration of the pair stays C-free after a step of
+% antiunifyC (the other configurations are unchanged; see C_free_confs_cons).
+
+  C_free_car_DecF: LEMMA
+    FORALL (plc: valid_plc |
+              cons?(plc`1) AND antiunif_C[C_symbol].match_DecF_nonC_conf?(car(plc`1))):
+      C_free_conf?(car(plc`1)) IMPLIES
+        C_free_conf?(car(antiunif_C[C_symbol].DecF(plc)`1))
+
+  C_free_car_DecP: LEMMA
+    FORALL (plc: valid_plc |
+              cons?(plc`1) AND antiunif_C[C_symbol].match_DecP_conf?(car(plc`1))):
+      C_free_conf?(car(plc`1)) IMPLIES
+        C_free_conf?(car(antiunif_C[C_symbol].DecP(plc)`1))
+
+% Length of a nonempty list of configurations
+  length_cdr_confs: LEMMA
+    FORALL (l: list[(antiunif_C[C_symbol].validConfiguration?)]):
+      cons?(l) IMPLIES length(l) = 1 + length(cdr(l))
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Extensional equivalence
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% If a configuration c contains no commutative symbol, then antiunifyC,
+% given the initial pair of c (c to process, no final configuration),
+% computes exactly one final configuration, and it is the output of the
+% syntactic algorithm on c.
+% (Proof idea: measure induction on size(c`unsolved), using the step
+% lemmas above, C_free_no_DecCmmF and vars_singleton_plc for the fresh
+% labels.)
+%
+% NOTE on fresh labels: the equality is exact because both algorithms
+% choose fresh labels with the same function (freshVar) applied to the
+% same set of variables (vars_singleton_plc), and the pair keeps the form
+% (cons(c', null), null) until c' is normal. With several configurations
+% to process, or with final ones, antiunifyC chooses labels outside the
+% variables of the whole pair, so its outputs agree with those of
+% antiunify only up to a renaming of the fresh labels.
+
+  antiunifyC_syntactic_equivalence: THEOREM
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      C_free_conf?(c) IMPLIES
+        LET plc: valid_plc = (cons(c, null), null), res = antiunifyC(plc) IN
+          null?(res`1) AND res`2 = cons(antiunify(c), null)
+
+% Componentwise reading: same solved AUTs and same substitution, hence
+% the same generalization.
+  antiunifyC_syntactic_components: COROLLARY
+    FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
+      C_free_conf?(c) IMPLIES
+        LET plc: valid_plc = (cons(c, null), null),
+            nc = car(antiunifyC(plc)`2), sc = antiunify(c) IN
+          nc`unsolved = sc`unsolved AND
+          nc`solved = sc`solved AND
+          nc`substitution = sc`substitution
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% Proofs of TCCs and auxiliary lemmas (ProofLite)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%|- C_free?_TCC1 : PROOF
+%|- (termination-tcc)
+%|- QED
+
+%|- C_free?_TCC2 : PROOF
+%|- (termination-tcc)
+%|- QED
+
+%|- C_free?_TCC3 : PROOF
+%|- (termination-tcc)
+%|- QED
+
+%|- append_AUTs_C_syntactic : PROOF
+%|- (induct "l1")
+%|- (("1" (skeep) (expand "append" 1))
+%|-  ("2" (skolem 1 ("h" "t")) (flatten) (label "IH" -1) (skeep) (expand "append" 1)
+%|-    (inst "IH" "l2") (replace "IH" 1) (propax)))
+%|- QED
+
+%|- C_free_C_term : PROOF
+%|- (induct "t")
+%|- (("1" (skosimp*))
+%|-  ("2" (skosimp*))
+%|-  ("3" (skosimp*))
+%|-  ("4" (skosimp*) (expand "C_free?" -3) (expand "C_term?" 1) (ground))
+%|-  ("5" (skosimp*) (expand "C_free?" -2) (expand "C_term?" 1) (ground)))
+%|- QED
+
+%|- C_free_DecF : PROOF
+%|- (skosimp* :preds? t) (expand "match_DecF_conf?") (expand "match_DecF?")
+%|- (expand "match_DecF?") (flatten) (expand "DecF" 1) (assert) (expand "C_free_conf?")
+%|- (flatten) (lemma "list_cons_eta[antiunif.AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?") (skosimp)
+%|- (label "unsolved_C_free" -6) (label "new_member" -8) (expand "member" "new_member")
+%|- (split "new_member")
+%|- (("1" (replace "new_member") (inst "unsolved_C_free" "car(c!1`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("2" (inst "unsolved_C_free" "eq!1") (expand "member" "unsolved_C_free") (assert)))
+%|- QED
+
+%|- C_free_DecP : PROOF
+%|- (skosimp* :preds? t) (expand "match_DecP_conf?") (expand "match_DecP?")
+%|- (expand "match_DecP?") (flatten) (expand "DecP" 1) (assert) (expand "C_free_conf?")
+%|- (flatten) (lemma "list_cons_eta[antiunif.AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?") (skosimp)
+%|- (label "unsolved_C_free" -5) (label "new_member" -7) (expand "member" "new_member")
+%|- (expand "member" "new_member") (split "new_member")
+%|- (("1" (replace "new_member") (inst "unsolved_C_free" "car(c!1`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("2" (replace "new_member") (inst "unsolved_C_free" "car(c!1`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("3" (inst "unsolved_C_free" "eq!1") (expand "member" "unsolved_C_free") (assert)))
+%|- QED
+
+%|- C_free_Synt : PROOF
+%|- (skosimp* :preds? t) (expand "match_Synt_conf?") (expand "match_Synt?") (flatten)
+%|- (expand "Synt" 1) (assert) (expand "C_free_conf?") (flatten)
+%|- (lemma "list_cons_eta[antiunif.AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?") (skosimp)
+%|- (label "unsolved_C_free" -4) (label "new_member" -6) (inst "unsolved_C_free" "eq!1")
+%|- (expand "member" "unsolved_C_free") (assert)
+%|- QED
+
+%|- C_free_Solve : PROOF
+%|- (skosimp* :preds? t) (expand "match_Sol_conf?") (expand "match_Sol?") (flatten)
+%|- (expand "C_free_conf?" -4) (flatten) (label "unsolved_C_free" -4)
+%|- (label "solved_C_free" -5)
+%|- (lemma "list_cons_eta[antiunif.AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?" "unsolved_C_free")
+%|- (expand "Solve" 1) (split 1)
+%|- (("1" (flatten) (expand "C_free_conf?" 1) (assert) (expand "C_free_AUTs?" 1) (skosimp)
+%|-    (inst "unsolved_C_free" "eq!1") (expand "member" "unsolved_C_free") (ground))
+%|-  ("2" (flatten) (expand "C_free_conf?" 2) (split 2)
+%|-    (("1" (expand "C_free_AUTs?" 1) (skosimp) (inst "unsolved_C_free" "eq!1")
+%|-       (expand "member" "unsolved_C_free") (ground))
+%|-     ("2" (expand "C_free_AUTs?" 1) (skosimp) (expand "member" -1)
+%|-       (inst "unsolved_C_free" "car(c!1`unsolved)") (expand "member" "unsolved_C_free")
+%|-       (expand "C_free_AUTs?" "solved_C_free") (inst "solved_C_free" "eq!1") (ground)))))
+%|- QED
+
+%|- C_free_antiunify : PROOF
+%|- (measure-induct+ "size(c`unsolved)" ("c")) (label "IH" -1) (expand "antiunify" 1)
+%|- (split 1)
+%|- (("1" (flatten) (case "match_DecF_conf?(x!1)")
+%|-    (("1" (assert) (inst "IH" "DecF(x!1)") (typepred "DecF(x!1)")
+%|-       (lemma "C_free_DecF" ("c" "x!1")) (ground))
+%|-     ("2" (case "match_DecP_conf?(x!1)")
+%|-       (("1" (assert) (inst "IH" "DecP(x!1)") (typepred "DecP(x!1)")
+%|-          (lemma "C_free_DecP" ("c" "x!1")) (ground))
+%|-        ("2" (case "match_Synt_conf?(x!1)")
+%|-          (("1" (assert) (inst "IH" "Synt(x!1)") (typepred "Synt(x!1)")
+%|-             (lemma "C_free_Synt" ("c" "x!1")) (ground))
+%|-           ("2" (assert) (lemma "antiunif.antiunify_derivability" ("c" "x!1"))
+%|-             (expand "normal_configuration?") (assert) (inst "IH" "Solve(x!1)")
+%|-             (typepred "Solve(x!1)") (lemma "C_free_Solve" ("c" "x!1")) (ground))))))))
+%|-  ("2" (flatten)))
+%|- QED
+
+%|- eq_C_C_free : PROOF
+%|- (induct "s")
+%|- (("1" (skosimp*) (iff) (typepred "s!1"))
+%|-  ("2" (skosimp*) (iff) (expand "eq_C" 1))
+%|-  ("3" (skosimp*) (iff) (expand "eq_C" 1))
+%|-  ("4" (skosimp*) (iff) (expand "eq_C" 1))
+%|-  ("5" (skosimp*) (iff) (label "ih1" -1) (label "ih2" -2)
+%|-    (lemma "eq_C_unfold" ("s" "pair(pair1_var!1, pair2_var!1)" "t" "t!1"))
+%|-    (expand "C_free?" -5) (expand "C_term?" -4) (flatten) (assert) (case "pair?(t!1)")
+%|-    (("1" (lemma "C_term_term1" ("u" "t!1")) (lemma "C_term_term2" ("u" "t!1"))
+%|-       (lemma "first_order_term_pair_eta" ("pair?_var" "t!1")) (assert)
+%|-       (inst "ih1" "term1(t!1)") (inst "ih2" "term2(t!1)") (iff)
+%|-       (case "pair(pair1_var!1, pair2_var!1) = t!1")
+%|-       (("1" (replace -1 :dir rl) (ground))
+%|-        ("2" (ground))))
+%|-     ("2" (ground))))
+%|-  ("6" (skosimp*) (iff) (label "ih" -1)
+%|-    (lemma "eq_C_unfold" ("s" "app(app1_var!1, app2_var!1)" "t" "t!1"))
+%|-    (expand "C_free?" -4) (expand "C_term?" -3) (flatten) (assert) (case "app?(t!1)")
+%|-    (("1" (lemma "C_term_arg" ("u" "t!1"))
+%|-       (lemma "first_order_term_app_eta" ("app?_var" "t!1")) (assert)
+%|-       (inst "ih" "arg(t!1)") (iff) (case "app(app1_var!1, app2_var!1) = t!1")
+%|-       (("1" (replace -1 :dir rl) (ground))
+%|-        ("2" (ground))))
+%|-     ("2" (ground)))))
+%|- QED
+
+%|- AUT_repeated_in_C_free : PROOF
+%|- (induct "leq")
+%|- (("1" (skosimp*) (iff) (expand "AUT_repeated_in?" 1))
+%|-  ("2" (skosimp*) (inst -1 "eq!1") (assert) (iff) (expand "AUT_repeated_in?" 1)
+%|-    (expand "repeated_AUT?") (expand "C_free_AUT?" -2) (flatten)
+%|-    (rewrite "eq_C_C_free" 1) (rewrite "eq_C_C_free" 1) (ground)))
+%|- QED
+
+%|- C_free_AUTs_every_C_term : PROOF
+%|- (skeep) (label "hyp" -1) (lemma "every_member[antiunif.AUT]" ("l" "leq"))
+%|- (lemma "every_implies[antiunif.AUT]" ("P" "{c: antiunif.AUT | member(c, leq)}" "Q" "LAMBDA (t: antiunif.AUT): C_term?(t`lhs) AND C_term?(t`rhs)" "l" "leq"))
+%|- (ground) (skosimp) (expand "C_free_AUTs?" "hyp") (inst "hyp" "x!1") (assert)
+%|- (expand "C_free_AUT?" "hyp") (flatten) (lemma "C_free_C_term" ("t" "x!1`lhs"))
+%|- (lemma "C_free_C_term" ("t" "x!1`rhs")) (ground)
+%|- QED
+
+%|- every_C_AUTs : PROOF
+%|- (induct "leq")
+%|- (("1" (expand "every"))
+%|-  ("2" (skosimp*) (expand "every" 1) (typepred "cons1_var!1`lhs")
+%|-    (typepred "cons1_var!1`rhs") (assert)))
+%|- QED
+
+%|- length_AUTs_C_syntactic : PROOF
+%|- (induct "leq") (skosimp*)
+%|- QED
+
+%|- vars_AUTs_C_syntactic : PROOF
+%|- (induct "leq")
+%|- (("1" (expand "vars" 1))
+%|-  ("2" (skolem 1 ("h" "t")) (flatten) (label "IH" -1) (expand "vars" 1) (replace "IH" 1)
+%|-    (expand "vars" 1)))
+%|- QED
+
+%|- labels_AUTs_C_syntactic : PROOF
+%|- (induct "leq")
+%|- (("1" (expand "labels" 1))
+%|-  ("2" (skolem 1 ("h" "t")) (flatten) (label "IH" -1) (expand "labels" 1) (replace "IH" 1)))
+%|- QED
+
+%|- allSolvedAUTs_C_syntactic : PROOF
+%|- (induct "leq")
+%|- (("1" (expand "allSolvedAUTs?" +))
+%|-  ("2" (skosimp*) (iff) (expand "allSolvedAUTs?" +) (expand "match_Sol?") (expand "match_DecF?")
+%|-    (expand "match_DecP?") (expand "match_Synt?") (ground)))
+%|- QED
+
+%|- AUT_repeated_in_syn_C : PROOF
+%|- (induct "leq")
+%|- (("1" (skosimp*) (expand "AUT_repeated_in?" -1))
+%|-  ("2" (skosimp*) (inst -1 "eq!1") (expand "AUT_repeated_in?" -2)
+%|-    (expand "AUT_repeated_in?" 1) (expand "repeated_AUT?")
+%|-    (lemma "eq_C_reflexive" ("t" "cons1_var!1`lhs"))
+%|-    (lemma "eq_C_reflexive" ("t" "cons1_var!1`rhs")) (ground)))
+%|- QED
+
+%|- nonrepeated_C_syntactic : PROOF
+%|- (induct "leq")
+%|- (("1" (skosimp*) (expand "nonrepeated?" 1) (expand "length"))
+%|-  ("2" (skosimp*) (expand "nonrepeated?" -2) (expand "nonrepeated?" 1)
+%|-    (expand "first_AUT_repeated?")
+%|-    (lemma "AUT_repeated_in_syn_C" ("eq" "cons1_var!1" "leq" "cons2_var!1")) (ground)))
+%|- QED
+
+%|- validConfiguration_C_syntactic : PROOF
+%|- (skeep) (typepred "c")
+%|- (lemma "vars_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+%|- (lemma "labels_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+%|- (lemma "length_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+%|- (lemma "allSolvedAUTs_C_syntactic" ("leq" "c`solved"))
+%|- (lemma "nonrepeated_C_syntactic" ("leq" "c`solved"))
+%|- (lemma "append_AUTs_C_syntactic" ("l1" "c`unsolved" "l2" "c`solved"))
+%|- (expand "validConfiguration?") (expand "valid_AUTs?") (expand "validSolvedAUTs?")
+%|- (ground)
+%|- QED
+
+%|- match_DecF_C_syntactic_TCC1 : PROOF
+%|- (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- QED
+
+%|- vars_conf_C_syntactic : PROOF
+%|- (skeep) (expand "vars" 1)
+%|- (lemma "vars_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+%|- (lemma "labels_AUTs_C_syntactic" ("leq" "append(c`unsolved, c`solved)"))
+%|- (lemma "append_AUTs_C_syntactic" ("l1" "c`unsolved" "l2" "c`solved")) (assert)
+%|- QED
+
+%|- C_free_no_DecCmmF : PROOF
+%|- (skeep) (expand "match_DecCmmF_conf?") (expand "match_DecCmmF?")
+%|- (expand "match_DecCmmF?") (expand "match_DecF?") (expand "C_free_conf?")
+%|- (expand "C_free_AUTs?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (inst -1 "car(c`unsolved)") (expand "member" -1)
+%|- (assert) (expand "C_free_AUT?" -1) (flatten) (expand "C_free?" -1) (expand "sym")
+%|- (assert)
+%|- QED
+
+%|- rep_AUT_in_C_free : PROOF
+%|- (measure-induct+ "length(leq)" ("leq"))
+%|- (("1" (label "IH" -1) (typepred "x!1")
+%|-    (lemma "antiunif_C[C_symbol].cdr_first_AUT_repeated" ("leq" "x!1"))
+%|-    (expand "rep_AUT_in" 1)
+%|-    (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "cdr(x!1)"))
+%|-    (replace -1 :dir rl :hide? t) (assert)
+%|-    (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "x!1"))
+%|-    (replace -1 :dir rl :hide? t) (assert) (expand "repeated_AUT?")
+%|-    (expand "C_free_AUT?") (flatten) (rewrite "eq_C_C_free") (rewrite "eq_C_C_free")
+%|-    (lift-if) (ground)
+%|-    (("1" (inst "IH" "cons(car(x!1), cdr(cdr(x!1)))") (expand "length" "IH")
+%|-       (case "length(cdr(x!1)) = 1 + length(cdr(cdr(x!1)))")
+%|-       (("1" (ground))
+%|-        ("2" (lemma "antiunif_C[C_symbol].cdr_first_AUT_repeated" ("leq" "x!1"))
+%|-          (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "cdr(x!1)"))
+%|-          (replace -1 :dir rl :hide? t) (expand "length" 1 1))))
+%|-     ("2" (inst "IH" "cons(car(x!1), cdr(cdr(x!1)))") (expand "length" "IH")
+%|-       (case "length(cdr(x!1)) = 1 + length(cdr(cdr(x!1)))")
+%|-       (("1" (ground))
+%|-        ("2" (lemma "antiunif_C[C_symbol].cdr_first_AUT_repeated" ("leq" "x!1"))
+%|-          (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "cdr(x!1)"))
+%|-          (replace -1 :dir rl :hide? t) (expand "length" 1 1))))))
+%|-  ("2" (lemma "rep_AUT_in_C_free_TCC1" ("leq" "leq!1")) (assert)))
+%|- QED
+
+%|- DecF_C_syntactic : PROOF
+%|- (skeep) (beta) (expand "DecF") (lemma "vars_singleton_plc" ("c" "c")) (beta)
+%|- (label "vars_eq" -1) (replace "vars_eq" 1) (expand "freshLabel") (expand "freshLabel")
+%|- (expand "makeAUT") (assert)
+%|- QED
+
+%|- DecP_C_syntactic : PROOF
+%|- (skeep) (beta) (expand "DecP") (lemma "vars_singleton_plc" ("c" "c")) (beta)
+%|- (label "vars_eq" -1) (replace "vars_eq" 1) (expand "freshLabel") (expand "freshLabel")
+%|- (expand "makeAUT") (assert)
+%|- QED
+
+%|- Synt_C_syntactic : PROOF
+%|- (skosimp* :preds? t) (expand "Synt")
+%|- QED
+
+%|- Solve_C_syntactic : PROOF
+%|- (skosimp* :preds? t) (expand "Solve") (expand "match_Sol_conf?") (expand "match_Sol?")
+%|- (flatten) (expand "C_free_conf?") (expand "C_free_AUTs?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (inst -4 "car(c!1`unsolved)")
+%|- (expand "member" -4) (assert)
+%|- (lemma "AUT_repeated_in_C_free" ("eq" "car(c!1`unsolved)" "leq" "c!1`solved")) (assert)
+%|- (case "antiunif.AUT_repeated_in?(car(c!1`unsolved), c!1`solved)")
+%|- (("1" (assert) (lemma "rep_AUT_in_C_free" ("leq" "cons(car(c!1`unsolved), c!1`solved)"))
+%|-    (assert) (replace -1))
+%|-  ("2" (assert)))
+%|- QED
+
+%|- match_DecF_C_syntactic : PROOF
+%|- (skeep) (iff) (expand "match_DecF_conf?") (expand "match_DecF?") (expand "match_DecF?")
+%|- QED
+
+%|- match_DecP_C_syntactic : PROOF
+%|- (skeep) (iff) (expand "match_DecP_conf?") (expand "match_DecP?") (expand "match_DecP?")
+%|- QED
+
+%|- match_Synt_C_syntactic : PROOF
+%|- (skeep) (iff) (expand "match_Synt_conf?") (expand "match_Synt?") (expand "match_Synt?")
+%|- QED
+
+%|- match_Sol_C_syntactic : PROOF
+%|- (skeep) (iff) (expand "match_Sol_conf?") (expand "match_Sol?") (expand "match_Sol?")
+%|- (expand "match_DecF?") (expand "match_DecP?") (expand "match_Synt?")
+%|- QED
+
+%|- valid_plc_singleton : PROOF
+%|- (skeep) (typepred "c") (label "valid_c" -1) (expand "validConfiguration?" "valid_c")
+%|- (flatten "valid_c") (label "valid_AUTs_c" -1) (label "disj_labels_c" -2)
+%|- (label "valid_solved_c" -3) (label "disj_vars_c" -4) (expand "valid_plc?") (split +)
+%|- (("1" (skolem 1 ("eq1" "eq2")) (flatten) (label "same_label" -3)
+%|-    (lemma "all_AUTs_plc_member" ("plc" "(cons(c, null), null[qs_normal_conf[C_symbol]])" "eq" "eq1"))
+%|-    (label "A1" -1) (assert) (skolem "A1" "d1") (flatten "A1") (label "d1_is_c" -1)
+%|-    (label "eq1_in_d1" -2)
+%|-    (lemma "all_AUTs_plc_member" ("plc" "(cons(c, null), null[qs_normal_conf[C_symbol]])" "eq" "eq2"))
+%|-    (label "A2" -1) (assert) (skolem "A2" "d2") (flatten "A2") (label "d2_is_c" -1)
+%|-    (label "eq2_in_d2" -2) (expand "member" "d1_is_c") (expand "member" "d1_is_c")
+%|-    (expand "member" "d2_is_c") (expand "member" "d2_is_c")
+%|-    (replace "d1_is_c" "eq1_in_d1") (replace "d2_is_c" "eq2_in_d2")
+%|-    (lemma "member_append_l" ("i" "eq1" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (lemma "member_append_r" ("i" "eq1" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (lemma "member_append_l" ("i" "eq2" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (lemma "member_append_r" ("i" "eq2" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (case "eq1 = eq2")
+%|-    (("1" (assert))
+%|-     ("2" (lemma "validity_label_unicity_eq" ("leq" "append(c`unsolved, c`solved)" "eq1" "eq1" "eq2" "eq2"))
+%|-       (("1" (ground))
+%|-        ("2" (ground))
+%|-        ("3" (ground))))))
+%|-  ("2" (skolem 1 ("eq" "d")) (flatten) (label "in_dom" -1) (typepred "eq")
+%|-    (label "eq_solved" -1) (label "eq_in_plc" -2) (typepred "d") (label "d_valid" -1)
+%|-    (label "d_in" -2) (expand "append" "d_in") (expand "append" "d_in")
+%|-    (expand "member" "d_in") (expand "member" "d_in") (replace "d_in" "in_dom")
+%|-    (lemma "all_AUTs_plc_member" ("plc" "(cons(c, null), null[qs_normal_conf[C_symbol]])" "eq" "eq"))
+%|-    (label "A" -1) (assert) (skolem "A" "d1") (flatten "A") (label "d1_is_c" -1)
+%|-    (label "eq_in_d1" -2) (expand "member" "d1_is_c") (expand "member" "d1_is_c")
+%|-    (replace "d1_is_c" "eq_in_d1")
+%|-    (lemma "member_append_l[antiunif_C[C_symbol].AUT]" ("i" "eq" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (lemma "member_append_r[antiunif_C[C_symbol].AUT]" ("i" "eq" "l1" "c`unsolved" "l2" "c`solved"))
+%|-    (lemma "AUT_member_AUT_label_in_labels" ("leq" "append(c`unsolved, c`solved)" "eq" "eq"))
+%|-    (label "lbl_in_labels" -1) (lemma "supset_dom_correct2" ("sigma" "c`substitution"))
+%|-    (label "dom_in_supset" -1) (expand "subset?" "dom_in_supset")
+%|-    (inst "dom_in_supset" "eq`label") (expand "empty?" "disj_labels_c")
+%|-    (inst "disj_labels_c" "eq`label") (expand "∩" "disj_labels_c")
+%|-    (expand "member" "disj_labels_c") (expand "∈" "disj_labels_c")
+%|-    (expand "member" "in_dom") (expand "member" "dom_in_supset")
+%|-    (expand "member" "lbl_in_labels" 2) (ground)))
+%|- QED
+
+%|- rep_AUT_in_C_free_TCC1 : PROOF
+%|- (skosimp* :preds? t) (expand "first_AUT_repeated?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "leq!1"))
+%|- (replace -1 :dir rl :hide? t) (assert)
+%|- (lemma "AUT_repeated_in_C_free" ("eq" "car(leq!1)" "leq" "cdr(leq!1)")) (ground)
+%|- QED
+
+%|- DecF_C_syntactic_TCC1 : PROOF
+%|- (skeep) (lemma "valid_plc_singleton" ("c" "c")) (propax)
+%|- QED
+
+%|- DecF_C_syntactic_TCC2 : PROOF
+%|- (skeep) (skeep) (label "plc_def" -3) (replace "plc_def" 1) (assert)
+%|- (expand "match_DecF_nonC_conf?") (lemma "C_free_no_DecCmmF" ("c" "c")) (assert)
+%|- QED
+
+%|- DecF_C_syntactic_TCC3 : PROOF
+%|- (skeep) (skeep :preds? t) (flatten) (assert)
+%|- QED
+
+%|- DecF_C_syntactic_TCC4 : PROOF
+%|- (skeep) (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- (lemma "match_DecF_C_syntactic" ("c" "c")) (ground)
+%|- QED
+
+%|- DecF_C_syntactic_TCC5 : PROOF
+%|- (skeep) (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- (lemma "match_DecF_C_syntactic" ("c" "c")) (lemma "C_free_DecF" ("c" "c"))
+%|- (("1" (label "free_DecF" -1) (assert) (expand "C_free_conf?" "free_DecF") (flatten)
+%|-    (lemma "C_free_AUTs_every_C_term" ("leq" "antiunif.DecF(c)`unsolved"))
+%|-    (lemma "C_free_AUTs_every_C_term" ("leq" "antiunif.DecF(c)`solved")) (ground))
+%|-  ("2" (ground)))
+%|- QED
+
+%|- DecP_C_syntactic_TCC1 : PROOF
+%|- (skeep) (lemma "valid_plc_singleton" ("c" "c")) (propax)
+%|- QED
+
+%|- DecP_C_syntactic_TCC2 : PROOF
+%|- (skeep) (skeep) (label "plc_def" -3) (replace "plc_def" 1) (assert)
+%|- QED
+
+%|- DecP_C_syntactic_TCC3 : PROOF
+%|- (skeep) (skeep :preds? t) (flatten) (assert)
+%|- QED
+
+%|- DecP_C_syntactic_TCC4 : PROOF
+%|- (skeep) (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- (lemma "match_DecP_C_syntactic" ("c" "c")) (ground)
+%|- QED
+
+%|- DecP_C_syntactic_TCC5 : PROOF
+%|- (skeep) (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- (lemma "match_DecP_C_syntactic" ("c" "c")) (lemma "C_free_DecP" ("c" "c"))
+%|- (("1" (label "free_DecP" -1) (assert) (expand "C_free_conf?" "free_DecP") (flatten)
+%|-    (lemma "C_free_AUTs_every_C_term" ("leq" "antiunif.DecP(c)`unsolved"))
+%|-    (lemma "C_free_AUTs_every_C_term" ("leq" "antiunif.DecP(c)`solved")) (ground))
+%|-  ("2" (ground)))
+%|- QED
+
+%|- Synt_C_syntactic_TCC1 : PROOF
+%|- (skosimp* :preds? t) (lemma "validConfiguration_C_syntactic" ("c" "c!1"))
+%|- (expand "match_Synt_conf?") (expand "match_Synt?") (expand "match_Synt?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert)
+%|- QED
+
+%|- Synt_C_syntactic_TCC2 : PROOF
+%|- (skosimp* :preds? t) (expand "match_Synt_conf?") (expand "match_Synt?") (flatten)
+%|- (expand "Synt" 1) (assert)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (lemma "every_C_AUTs" ("leq" "c!1`solved"))
+%|- (lemma "every_C_AUTs" ("leq" "cdr(c!1`unsolved)")) (ground)
+%|- QED
+
+%|- Solve_C_syntactic_TCC1 : PROOF
+%|- (skosimp* :preds? t) (lemma "validConfiguration_C_syntactic" ("c" "c!1"))
+%|- (expand "match_Sol_conf?") (expand "match_Sol?") (expand "match_Sol?")
+%|- (expand "match_DecF?") (expand "match_DecP?") (expand "match_Synt?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (ground)
+%|- QED
+
+%|- Solve_C_syntactic_TCC2 : PROOF
+%|- (skosimp* :preds? t) (expand "match_Sol_conf?") (expand "match_Sol?") (flatten)
+%|- (expand "Solve" 1) (assert)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "c!1`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (lemma "every_C_AUTs" ("leq" "c!1`solved"))
+%|- (lemma "every_C_AUTs" ("leq" "cdr(c!1`unsolved)"))
+%|- (lemma "every_C_AUTs" ("leq" "cons(car(c!1`unsolved), c!1`solved)")) (ground)
+%|- QED
+
+%|- C_free_car_DecF_TCC1 : PROOF
+%|- (subtype-tcc)
+%|- QED
+
+%|- C_free_car_DecP_TCC1 : PROOF
+%|- (subtype-tcc)
+%|- QED
+
+%|- C_free_car_DecF_TCC2 : PROOF
+%|- (skosimp* :preds? t) (typepred "antiunif_C[C_symbol].DecF(plc!1)")
+%|- QED
+
+%|- C_free_car_DecP_TCC2 : PROOF
+%|- (skosimp* :preds? t) (typepred "antiunif_C[C_symbol].DecP(plc!1)")
+%|- QED
+
+%|- C_free_car_DecF : PROOF
+%|- (skeep :preds? t) (expand "match_DecF_nonC_conf?") (expand "match_DecF_conf?")
+%|- (expand "match_DecF?") (expand "match_DecF?") (flatten) (expand "DecF" 2) (assert)
+%|- (expand "C_free_conf?") (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "car(plc`1)`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?") (skosimp)
+%|- (label "unsolved_C_free" -7) (label "new_member" -9) (expand "member" "new_member")
+%|- (split "new_member")
+%|- (("1" (replace "new_member") (inst "unsolved_C_free" "car(car(plc`1)`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("2" (inst "unsolved_C_free" "eq!1") (expand "member" "unsolved_C_free") (assert)))
+%|- QED
+
+%|- C_free_car_DecP : PROOF
+%|- (skeep :preds? t) (expand "match_DecP_conf?") (expand "match_DecP?")
+%|- (expand "match_DecP?") (flatten) (expand "DecP" 1) (assert) (expand "C_free_conf?")
+%|- (flatten)
+%|- (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "car(plc`1)`unsolved"))
+%|- (replace -1 :dir rl :hide? t) (assert) (expand "C_free_AUTs?") (skosimp)
+%|- (label "unsolved_C_free" -6) (label "new_member" -8) (expand "member" "new_member")
+%|- (expand "member" "new_member") (split "new_member")
+%|- (("1" (replace "new_member") (inst "unsolved_C_free" "car(car(plc`1)`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("2" (replace "new_member") (inst "unsolved_C_free" "car(car(plc`1)`unsolved)")
+%|-    (expand "member" "unsolved_C_free") (assert) (expand "C_free_AUT?")
+%|-    (expand "makeAUT") (flatten) (expand "C_free?" "unsolved_C_free") (ground))
+%|-  ("3" (inst "unsolved_C_free" "eq!1") (expand "member" "unsolved_C_free") (assert)))
+%|- QED
+
+%|- length_cdr_confs : PROOF
+%|- (skeep) (expand "length" 1 1) (assert)
+%|- QED
+
+%|- antiunifyC_syntactic_equivalence : PROOF
+%|- (measure-induct+ "size(c`unsolved)" ("c"))
+%|- (("1" (label "IH" -1) (label "free_x" -2) (label "goal" 1) (case "cons?(x!1`unsolved)")
+%|-    (("1" (lemma "C_free_no_DecCmmF" ("c" "x!1")) (label "no_cmm" -1)
+%|-       (case "antiunif_C[C_symbol].match_DecF_conf?(x!1)")
+%|-       (("1" (lemma "DecF_C_syntactic" ("c" "x!1")) (beta) (label "step" -1) (assert)
+%|-          (expand "antiunifyC" "goal") (expand "antiunify" "goal") (assert)
+%|-          (name-replace "plcp" "antiunif_C[C_symbol].DecF(cons(x!1, null), null)")
+%|-          (flatten "step") (label "car_eq" -3) (typepred "plcp") (label "plcp_type" -1)
+%|-          (lemma "singleton_plc_eta" ("plc" "plcp")) (label "eta" -1)
+%|-          (lemma "match_DecF_C_syntactic" ("c" "x!1")) (label "match_eq" -1)
+%|-          (replace "match_eq" "goal" :dir rl)
+%|-          (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "x!1`unsolved"))
+%|-          (label "uns_eta" -1) (replace "uns_eta" "goal" :dir rl) (assert)
+%|-          (replace "eta" "goal") (replace "car_eq" "goal" :dir rl) (inst "IH" "car(plcp`1)")
+%|-          (lemma "C_free_DecF" ("c" "x!1")) (assert))
+%|-        ("2" (case "antiunif_C[C_symbol].match_DecP_conf?(x!1)")
+%|-           (("1" (lemma "DecP_C_syntactic" ("c" "x!1")) (beta) (label "step" -1) (assert)
+%|-              (expand "antiunifyC" "goal") (expand "antiunify" "goal") (assert)
+%|-              (name-replace "plcp" "antiunif_C[C_symbol].DecP(cons(x!1, null), null)")
+%|-              (flatten "step") (label "car_eq" -3) (typepred "plcp") (label "plcp_type" -1)
+%|-              (lemma "singleton_plc_eta" ("plc" "plcp")) (label "eta" -1)
+%|-              (lemma "match_DecF_C_syntactic" ("c" "x!1")) (label "matchF_eq" -1)
+%|-              (replace "matchF_eq" "goal" :dir rl)
+%|-              (lemma "match_DecP_C_syntactic" ("c" "x!1")) (label "match_eq" -1)
+%|-              (replace "match_eq" "goal" :dir rl)
+%|-              (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "x!1`unsolved"))
+%|-              (label "uns_eta" -1) (replace "uns_eta" "goal" :dir rl) (assert)
+%|-              (replace "eta" "goal") (replace "car_eq" "goal" :dir rl) (inst "IH" "car(plcp`1)")
+%|-              (lemma "C_free_DecP" ("c" "x!1")) (assert))
+%|-            ("2" (expand "antiunifyC" "goal") (expand "antiunify" "goal")
+%|-               (lemma "validConfiguration_C_syntactic" ("c" "x!1"))
+%|-               (lemma "match_DecF_C_syntactic" ("c" "x!1")) (label "matchF_eq" -1)
+%|-               (replace "matchF_eq" "goal" :dir rl)
+%|-               (lemma "match_DecP_C_syntactic" ("c" "x!1")) (label "matchP_eq" -1)
+%|-               (replace "matchP_eq" "goal" :dir rl)
+%|-               (lemma "match_Synt_C_syntactic" ("c" "x!1")) (label "matchS_eq" -1)
+%|-               (replace "matchS_eq" "goal" :dir rl)
+%|-               (lemma "list_cons_eta[antiunif_C[C_symbol].AUT]" ("cons?_var" "x!1`unsolved"))
+%|-               (label "uns_eta" -1) (replace "uns_eta" "goal" :dir rl) (assert)
+%|-               (case "antiunif_C[C_symbol].match_Synt_conf?(x!1)")
+%|-               (("1" (typepred "antiunif_C[C_symbol].Synt(x!1)")
+%|-                  (lemma "Synt_C_syntactic" ("c" "x!1")) (label "step_eq" -1)
+%|-                  (replace "step_eq" "goal" :dir rl)
+%|-                  (inst "IH" "antiunif_C[C_symbol].Synt(x!1)")
+%|-                  (lemma "C_free_Synt" ("c" "x!1")) (assert))
+%|-                ("2" (lemma "antiunif_C[C_symbol].antiunify_derivability" ("c" "x!1"))
+%|-                   (expand "normal_configuration?") (assert)
+%|-                   (typepred "antiunif_C[C_symbol].Solve(x!1)")
+%|-                   (lemma "Solve_C_syntactic" ("c" "x!1")) (label "step_eq" -1) (assert)
+%|-                   (replace "step_eq" "goal" :dir rl)
+%|-                   (inst "IH" "antiunif_C[C_symbol].Solve(x!1)")
+%|-                   (lemma "C_free_Solve" ("c" "x!1")) (assert))))))))
+%|-     ("2" (expand "antiunifyC" "goal") (expand "antiunifyC" "goal") (expand "antiunify" "goal")
+%|-        (lemma "list_null_extensionality[antiunif_C[C_symbol].AUT]"
+%|-          ("null?_var" "x!1`unsolved" "null?_var2" "null[antiunif_C[C_symbol].AUT]"))
+%|-        (("1" (label "uns_null" -1) (replace "uns_null") (assert))
+%|-         ("2" (assert))))))
+%|-  ("2" (expand "every" 1))
+%|-  ("3" (lemma "antiunifyC_syntactic_equivalence_TCC2" ("c" "c!1")) (assert))
+%|-  ("4" (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c!1")) (assert))
+%|-  ("5" (lemma "valid_plc_singleton" ("c" "c!1")) (propax)))
+%|- QED
+
+%|- antiunifyC_syntactic_components : PROOF
+%|- (skeep) (beta) (lemma "antiunifyC_syntactic_equivalence" ("c" "c")) (beta)
+%|- (label "equiv" -1) (assert) (flatten "equiv") (label "final_eq" -2)
+%|- (replace "final_eq" 1) (assert)
+%|- QED
+
+%|- antiunifyC_syntactic_equivalence_TCC1 : PROOF
+%|- (skeep) (lemma "valid_plc_singleton" ("c" "c")) (propax)
+%|- QED
+
+%|- antiunifyC_syntactic_equivalence_TCC2 : PROOF
+%|- (skeep) (skeep) (lemma "validConfiguration_C_syntactic" ("c" "c"))
+%|- (lemma "C_free_antiunify" ("c" "c")) (label "free_au" -1) (assert)
+%|- (expand "C_free_conf?" "free_au") (flatten)
+%|- (lemma "C_free_AUTs_every_C_term" ("leq" "antiunify(c)`unsolved"))
+%|- (lemma "C_free_AUTs_every_C_term" ("leq" "antiunify(c)`solved")) (ground)
+%|- QED
+
+%|- antiunifyC_syntactic_equivalence_TCC3 : PROOF
+%|- (skeep) (expand "every" 1)
+%|- QED
+
+%|- antiunifyC_syntactic_components_TCC1 : PROOF
+%|- (skeep) (skeep) (label "plc_def" -2) (replace "plc_def" 1)
+%|- (lemma "antiunifyC_syntactic_equivalence" ("c" "c")) (beta) (assert)
+%|- QED
+
+%|- antiunifyC_syntactic_components_TCC2 : PROOF
+%|- (skeep) (skeep) (label "sc_def" -4) (replace "sc_def" 1)
+%|- (lemma "validConfiguration_C_syntactic" ("c" "c")) (lemma "C_free_antiunify" ("c" "c"))
+%|- (label "free_au" -1) (assert) (expand "C_free_conf?" "free_au") (flatten)
+%|- (lemma "C_free_AUTs_every_C_term" ("leq" "antiunify(c)`unsolved")) (assert)
+%|- QED
+
+%|- antiunifyC_syntactic_components_TCC3 : PROOF
+%|- (skeep) (skeep) (label "sc_def" -4) (replace "sc_def" 1)
+%|- (lemma "validConfiguration_C_syntactic" ("c" "c")) (lemma "C_free_antiunify" ("c" "c"))
+%|- (label "free_au" -1) (assert) (expand "C_free_conf?" "free_au") (flatten)
+%|- (lemma "C_free_AUTs_every_C_term" ("leq" "antiunify(c)`solved")) (assert)
+%|- QED
+
+%|- singleton_plc_eta : PROOF
+%|- (skeep) (flatten)
+%|- (lemma "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]" ("cons?_var" "plc`1"))
+%|- (label "eta" -1) (decompose-equality 1) (assert)
+%|- QED
+
+%|- vars_singleton_plc : PROOF
+%|- (skeep) (beta) (lemma "vars_conf_C_syntactic" ("c" "c")) (label "vars_c" -1)
+%|- (replace "vars_c" 1 :dir rl :hide? t)
+%|- (expand "vars" 1 1) (expand "vars" 1 1) (expand "vars" 1 2) (expand "vars" 1 2)
+%|- (rewrite "union_empty") (rewrite "union_empty")
+%|- QED
+
+%|- C_free_confs_cons : PROOF
+%|- (skeep) (iff) (expand "C_free_confs?") (split)
+%|- (("1" (flatten) (label "free_cons" -1) (split 1)
+%|-    (("1" (inst "free_cons" "c") (expand "member" "free_cons"))
+%|-     ("2" (skolem 1 "d") (flatten) (inst "free_cons" "d")
+%|-        (expand "member" "free_cons") (assert))))
+%|-  ("2" (flatten) (label "free_l" -2) (skolem 1 "d") (flatten) (label "mem_d" -3)
+%|-    (expand "member" "mem_d") (split "mem_d")
+%|-    (("1" (replace "mem_d"))
+%|-     ("2" (inst "free_l" "d") (assert)))))
+%|- QED
+
+END antiunif_C_syntactic
