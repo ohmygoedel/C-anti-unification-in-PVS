@@ -290,7 +290,8 @@ BEGIN
 % (cons(c', null), null) until c' is normal. With several configurations
 % to process, or with final ones, antiunifyC chooses labels outside the
 % variables of the whole pair, so its outputs agree with those of
-% antiunify only up to a renaming of the fresh labels.
+% antiunify only up to a renaming of the fresh labels; for arbitrary
+% pairs see antiunifyC_C_free_no_branching.
 
   antiunifyC_syntactic_equivalence: THEOREM
     FORALL (c: (antiunif_C[C_symbol].validConfiguration?)):
@@ -308,6 +309,17 @@ BEGIN
           nc`unsolved = sc`unsolved AND
           nc`solved = sc`solved AND
           nc`substitution = sc`substitution
+
+% For an arbitrary valid pair of lists whose configurations to process
+% are C-free, antiunifyC does not branch: each configuration to process
+% yields exactly one final one, and the final configurations already in
+% the pair are kept. (Proof: measure induction on the pair; DecCmmF never
+% applies, the other rules replace the first configuration by a single
+% C-free one, and a final configuration moves to the second list.)
+  antiunifyC_C_free_no_branching: LEMMA
+    FORALL (plc: valid_plc):
+      C_free_confs?(plc`1) IMPLIES
+        length(antiunifyC(plc)`2) = length(plc`1) + length(plc`2)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%% Proofs of TCCs and auxiliary lemmas (ProofLite)
@@ -924,6 +936,55 @@ BEGIN
 %|-    (expand "member" "mem_d") (split "mem_d")
 %|-    (("1" (replace "mem_d"))
 %|-     ("2" (inst "free_l" "d") (assert)))))
+%|- QED
+
+%|- antiunifyC_C_free_no_branching : PROOF
+%|- (measure-induct+ "size(plc)" ("plc") :order "conv_ms_ord")
+%|- (label "IH" -1) (label "free" -2) (label "goal" 1) (case "cons?(x!1`1)")
+%|- (("1" (lemma "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]" ("cons?_var" "x!1`1"))
+%|-     (label "l_eta" -1) (replace "l_eta" "free" :dir rl) (rewrite "C_free_confs_cons" "free")
+%|-     (flatten "free") (case "cons?(car(x!1`1)`unsolved)")
+%|-     (("1" (case "FORALL (p: valid_plc): cons?(p`1) AND cdr(p`1) = cdr(x!1`1) AND p`2 = x!1`2 AND C_free_conf?(car(p`1)) AND conv_ms_ord(size(p), size(x!1)) IMPLIES length(antiunifyC(p)`2) = length(x!1`1) + length(x!1`2)")
+%|-        (("1" (label "G" -1) (expand "antiunifyC" "goal") (assert) (lemma "C_free_no_DecCmmF" ("c" "car(x!1`1)")) (assert)
+%|-            (case "match_DecF_conf?(car(x!1`1))")
+%|-            (("1" (lemma "antiunifyC_TCC4") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                (lemma "antiunifyC_TCC5") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                (inst "G" "DecF(x!1)") (typepred "DecF(x!1)") (lemma "C_free_car_DecF" ("plc" "x!1")) (assert))
+%|-             ("2" (case "match_DecP_conf?(car(x!1`1))")
+%|-                (("1" (lemma "antiunifyC_TCC7") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                    (inst "G" "DecP(x!1)") (typepred "DecP(x!1)") (lemma "C_free_car_DecP" ("plc" "x!1")) (assert))
+%|-                 ("2" (case "match_Synt_conf?(car(x!1`1))")
+%|-                    (("1" (assert) (name-replace "cS" "antiunif_C[C_symbol].Synt(car(x!1`1))" :hide? nil)
+%|-                        (lemma "antiunifyC_TCC8") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                        (inst -1 "cS" "(cons(cS, cdr(x!1`1)), x!1`2)") (assert)
+%|-                        (lemma "antiunifyC_TCC9") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                        (inst -1 "cS" "(cons(cS, cdr(x!1`1)), x!1`2)") (assert)
+%|-                        (inst "G" "(cons(cS, cdr(x!1`1)), x!1`2)")
+%|-                        (lemma "validConfiguration_C_syntactic" ("c" "car(x!1`1)"))
+%|-                        (lemma "match_Synt_C_syntactic" ("c" "car(x!1`1)"))
+%|-                        (lemma "Synt_C_syntactic" ("c" "car(x!1`1)")) (lemma "C_free_Synt" ("c" "car(x!1`1)"))
+%|-                        (assert))
+%|-                     ("2" (assert) (lemma "antiunifyC_TCC10") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                        (name-replace "cV" "antiunif_C[C_symbol].Solve(car(x!1`1))" :hide? nil)
+%|-                        (lemma "antiunifyC_TCC11") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                        (inst -1 "cV" "(cons(cV, cdr(x!1`1)), x!1`2)") (assert)
+%|-                        (lemma "antiunifyC_TCC12") (inst -1 "x!1" "x!1`1" "x!1`2") (assert) (inst -1 "car(x!1`1)") (assert)
+%|-                        (inst -1 "cV" "(cons(cV, cdr(x!1`1)), x!1`2)") (assert)
+%|-                        (inst "G" "(cons(cV, cdr(x!1`1)), x!1`2)")
+%|-                        (lemma "validConfiguration_C_syntactic" ("c" "car(x!1`1)"))
+%|-                        (lemma "match_Sol_C_syntactic" ("c" "car(x!1`1)"))
+%|-                        (lemma "Solve_C_syntactic" ("c" "car(x!1`1)")) (lemma "C_free_Solve" ("c" "car(x!1`1)"))
+%|-                        (("1" (assert)) ("2" (assert))))))))))
+%|-         ("2" (skeep) (inst "IH" "p")
+%|-            (lemma "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]" ("cons?_var" "p`1"))
+%|-            (label "p_eta" -1) (lemma "C_free_confs_cons" ("c" "car(p`1)" "l" "cdr(p`1)"))
+%|-            (label "pfree" -1) (replace "p_eta" "pfree") (assert)
+%|-            (lemma "length_cdr_confs" ("l" "p`1")) (lemma "length_cdr_confs" ("l" "x!1`1")) (assert))))
+%|-      ("2" (expand "antiunifyC" "goal") (assert)
+%|-         (inst "IH" "(cdr(x!1`1), cons(car(x!1`1), x!1`2))")
+%|-         (expand "size" "IH") (lemma "conv_ms_ord_remove_car" ("l" "x!1`1"))
+%|-         (assert) (lemma "length_cdr_confs" ("l" "x!1`1")) (expand "length" "IH" 3) (assert))))
+%|-  ("2" (expand "antiunifyC" "goal") (assert) (expand "length" "goal" 1)))
 %|- QED
 
 END antiunif_C_syntactic

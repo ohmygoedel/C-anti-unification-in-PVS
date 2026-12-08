@@ -7,7 +7,9 @@
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
-   NIL (|C_free?| TERMINATION "C_free?(t1)" "NIL" (46 20 46 31))))
+   NIL
+   (|C_free?| TERMINATION "C_free?(t1)" #A((3) BASE-CHAR . "NIL")
+    (46 20 46 31))))
  (|C_free?_TCC2| 0
   (|C_free?_TCC2-1| NIL 4005069739 ("" (TERMINATION-TCC) NIL)
    ((<< ADT-DEF-DECL "(strict_well_founded?[first_order_term])"
@@ -16,7 +18,9 @@
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
-   NIL (|C_free?| TERMINATION "C_free?(t2)" "NIL" (46 36 46 47))))
+   NIL
+   (|C_free?| TERMINATION "C_free?(t2)" #A((3) BASE-CHAR . "NIL")
+    (46 36 46 47))))
  (|C_free?_TCC3| 0
   (|C_free?_TCC3-1| NIL 4005069739 ("" (TERMINATION-TCC) NIL)
    ((<< ADT-DEF-DECL "(strict_well_founded?[first_order_term])"
@@ -25,7 +29,9 @@
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
-   NIL (|C_free?| TERMINATION "C_free?(u)" "NIL" (47 37 47 47))))
+   NIL
+   (|C_free?| TERMINATION "C_free?(u)" #A((3) BASE-CHAR . "NIL")
+    (47 37 47 47))))
  (|C_free_C_term| 0
   (|C_free_C_term-1| NIL 4005074706
    ("" (INDUCT "t")
@@ -41,7 +47,6 @@
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL))
    SHOSTAK))
  (|eq_C_C_free| 0
@@ -129,7 +134,6 @@
     (|eq_C| DEF-DECL "bool" |first_order_C_equality| NIL)
     (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL))
    SHOSTAK))
  (|C_free_confs_cons| 0
@@ -198,7 +202,6 @@
     (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
@@ -226,7 +229,6 @@
    ((|every_implies| FORMULA-DECL NIL |more_list_props| |structures|)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
@@ -253,9 +255,7 @@
         (("2" (LABEL "IH" -1)
           (("2" (EXPAND "vars" 1)
             (("2" (REPLACE "IH" 1) (("2" (EXPAND "vars" 1) NIL)))))))))))))
-   ((|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
-    (|vars| CONST-DECL "finite_set[variable]" |antiunif| NIL)
-    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
@@ -263,7 +263,6 @@
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
-    (|vars| DEF-DECL "finite_set[variable]" |antiunif_C| NIL)
     (|finite_set| TYPE-EQ-DECL NIL |finite_sets| NIL)
     (|is_finite| CONST-DECL "bool" |finite_sets| NIL))
    SHOSTAK))
@@ -299,15 +298,7 @@
               (("2" (EXPAND "match_DecP?")
                 (("2" (EXPAND "match_Synt?")
                   (("2" (GROUND) NIL)))))))))))))))))
-   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
-    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+   ((|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
@@ -333,7 +324,6 @@
     (|repeated_AUT?| CONST-DECL "bool" |antiunif| NIL)
     (|eq_C_reflexive| FORMULA-DECL NIL |first_order_C_equality| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
     (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
@@ -425,11 +415,7 @@
     (("" (IFF)
       (("" (EXPAND "match_DecF_conf?")
         (("" (EXPAND "match_DecF?") (("" (EXPAND "match_DecF?") NIL)))))))))
-   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+   ((|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
     (|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL))
    SHOSTAK))
  (|match_DecP_C_syntactic| 0
@@ -438,11 +424,7 @@
     (("" (IFF)
       (("" (EXPAND "match_DecP_conf?")
         (("" (EXPAND "match_DecP?") (("" (EXPAND "match_DecP?") NIL)))))))))
-   ((|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+   ((|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
     (|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL))
    SHOSTAK))
  (|match_Synt_C_syntactic| 0
@@ -451,11 +433,7 @@
     (("" (IFF)
       (("" (EXPAND "match_Synt_conf?")
         (("" (EXPAND "match_Synt?") (("" (EXPAND "match_Synt?") NIL)))))))))
-   ((|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+   ((|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
     (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL))
    SHOSTAK))
  (|match_Sol_C_syntactic| 0
@@ -468,17 +446,7 @@
             (("" (EXPAND "match_DecF?")
               (("" (EXPAND "match_DecP?")
                 (("" (EXPAND "match_Synt?") NIL)))))))))))))))
-   ((|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
-    (|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+   ((|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
     (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL))
    SHOSTAK))
  (|vars_conf_C_syntactic| 0
@@ -494,11 +462,7 @@
             (LEMMA "append_AUTs_C_syntactic"
              ("l1" "c`unsolved" "l2" "c`solved"))
             (("" (ASSERT) NIL)))))))))))
-   ((|vars| CONST-DECL "finite_set[variable]" |antiunif| NIL)
-    (|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
-    (|finite_union| APPLICATION-JUDGEMENT "finite_set[nat]"
-     |max_finite_set_nat| |ints|)
-    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+   ((|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
     (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
@@ -768,11 +732,9 @@
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|supset_dom_correct2| FORMULA-DECL NIL |first_order_substitution| NIL)
     (|all_AUTs| CONST-DECL "set[AUT]" |antiunif_C| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
     (|member_append_r| FORMULA-DECL NIL |more_list_props| |structures|)
     (|valid_AUTs?| CONST-DECL "bool" |antiunif_C| NIL)
     (|validity_label_unicity_eq| FORMULA-DECL NIL |antiunif_C| NIL)
@@ -814,12 +776,9 @@
                   (("" (EXPAND "vars" 1 2)
                     (("" (REWRITE "union_empty")
                       (("" (REWRITE "union_empty") NIL)))))))))))))))))))))
-   ((|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
-    (|union_empty| FORMULA-DECL NIL |sets_lemmas| NIL)
+   ((|union_empty| FORMULA-DECL NIL |sets_lemmas| NIL)
     (|is_finite| CONST-DECL "bool" |finite_sets| NIL)
     (|finite_set| TYPE-EQ-DECL NIL |finite_sets| NIL)
-    (|vars| CONST-DECL "finite_set[variable]" |antiunif_C| NIL)
-    (|vars| DEF-DECL "finite_set[variable]" |antiunif_C| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
@@ -870,8 +829,7 @@
                                           (EXPAND "member" "unsolved_C_free")
                                           (("2" (ASSERT)
                                             NIL)))))))))))))))))))))))))))))))))))))))))
-   ((|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
-    (|DecF| CONST-DECL "{cp: (validConfiguration?) |
+   ((|DecF| CONST-DECL "{cp: (validConfiguration?) |
    cons?(cp`unsolved) AND
     cdr(c`unsolved) = cdr(cp`unsolved) AND
      subs(cp`substitution)(variable(car(c`unsolved)`label)) =
@@ -881,12 +839,10 @@
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif| NIL)
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
@@ -955,8 +911,7 @@
                                             (EXPAND "member" "unsolved_C_free")
                                             (("3" (ASSERT)
                                               NIL)))))))))))))))))))))))))))))))))))))))))))
-   ((|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
-    (|DecP| CONST-DECL "{cp: (validConfiguration?) |
+   ((|DecP| CONST-DECL "{cp: (validConfiguration?) |
         cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
     AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
     AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
@@ -967,16 +922,10 @@
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
-    (|nonempty_finite_union2| APPLICATION-JUDGEMENT "non_empty_finite_set[nat]"
-     |max_finite_set_nat| |ints|)
-    (|nonempty_singleton_finite| APPLICATION-JUDGEMENT
-     "non_empty_finite_set[nat]" |max_finite_set_nat| |ints|)
-    (|match_DecP?| CONST-DECL "bool" |antiunif| NIL)
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
@@ -1015,12 +964,10 @@
     car(c`unsolved)`lhs
     AND size(cp`unsolved) < size(c`unsolved)}"
      |antiunif| NIL)
-    (|match_Synt?| CONST-DECL "bool" |antiunif| NIL)
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
@@ -1086,12 +1033,10 @@
      |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif| NIL)
     (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
@@ -1135,7 +1080,6 @@
                                 (("2" (GROUND) NIL)))))))))))))))))))))))
            ("2" (FLATTEN) NIL)))))))))
    ((|match_DecF_conf?| CONST-DECL "bool" |antiunif| NIL)
-    (|subs| DEF-DECL "first_order_term" |first_order_substitution| NIL)
     (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
      |first_order_term_adt| NIL)
     (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
@@ -1179,7 +1123,6 @@
      |first_order_term_adt| NIL)
     (|match_DecP_conf?| CONST-DECL "bool" |antiunif| NIL)
     (|antiunify| DEF-DECL "(validConfiguration?)" |antiunif| NIL)
-    (|size| CONST-DECL "nat" |antiunif| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
@@ -1188,7 +1131,6 @@
     (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
@@ -1236,7 +1178,6 @@
                       (("2" (REWRITE "eq_C_C_free" 1)
                         (("2" (GROUND) NIL)))))))))))))))))))))))
    ((|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
     (|C_term?| DEF-DECL "bool" |first_order_C_terms| NIL)
     (|C_term| NONEMPTY-TYPE-EQ-DECL NIL |first_order_C_terms| NIL)
@@ -1350,7 +1291,6 @@
     (|rep_AUT_in| DEF-DECL "AUT" |antiunif| NIL)
     (|rep_AUT_in| DEF-DECL "AUT" |antiunif_C| NIL)
     (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
-    (|every| ADT-DEF-DECL "boolean" |first_order_term_adt| NIL)
     (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
@@ -1511,11 +1451,8 @@
     (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif_C| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
     (|DecF| CONST-DECL "{plcp: (valid_plc?) |
    cons?(plcp`1) AND
     cdr(plcp`1) = cdr(plc`1) AND
@@ -1669,9 +1606,6 @@
     (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif| NIL)
-    (|freshLabel| CONST-DECL "variable" |antiunif_C| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
     (|DecP| CONST-DECL "{plcp: (valid_plc?) |
@@ -1878,7 +1812,6 @@
     (|Solve| CONST-DECL
      "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
      |antiunif_C| NIL)
-    (|match_Sol?| CONST-DECL "bool" |antiunif_C| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|first_AUT_repeated?| CONST-DECL "bool" |antiunif_C| NIL)
@@ -1988,7 +1921,6 @@
                                             (("2" (ASSERT)
                                               NIL)))))))))))))))))))))))))))))))))))))))))))
    ((|match_DecF_nonC_conf?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
     (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
@@ -2015,7 +1947,6 @@
                variable(car(cp`unsolved)`label))
            AND size(cp`unsolved) < size(c`unsolved)}"
      |antiunif_C| NIL)
-    (|match_DecF?| CONST-DECL "bool" |antiunif_C| NIL)
     (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL))
    SHOSTAK))
  (|C_free_car_DecP_TCC1| 0
@@ -2129,7 +2060,6 @@
                                             (("3" (ASSERT)
                                               NIL)))))))))))))))))))))))))))))))))))))))))))
    ((|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL)
     (|DecP| CONST-DECL "{plcp: (valid_plc?) |
    cons?(plcp`1) AND
     cdr(plcp`1) = cdr(plc`1) AND
@@ -2155,12 +2085,7 @@
     (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|makeAUT| CONST-DECL "AUT" |antiunif_C| NIL)
     (AUT TYPE-EQ-DECL NIL |antiunif| NIL)
-    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL)
-    (|nonempty_singleton_finite| APPLICATION-JUDGEMENT
-     "non_empty_finite_set[nat]" |max_finite_set_nat| |ints|)
-    (|nonempty_finite_union2| APPLICATION-JUDGEMENT "non_empty_finite_set[nat]"
-     |max_finite_set_nat| |ints|)
-    (|match_DecP?| CONST-DECL "bool" |antiunif_C| NIL))
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif| NIL))
    SHOSTAK))
  (|length_cdr_confs| 0
   (|length_cdr_confs-1| NIL 4005082285
@@ -2190,7 +2115,7 @@
    NIL
    (|antiunifyC_syntactic_equivalence| SUBTYPE
     "(cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])"
-    "valid_plc[C_symbol]" (298 29 298 50))))
+    "valid_plc[C_symbol]" (299 29 299 50))))
  (|antiunifyC_syntactic_equivalence_TCC2| 0
   (|antiunifyC_syntactic_equivalence_TCC2-1| NIL 4005069739
    ("" (SKEEP)
@@ -2211,13 +2136,13 @@
    NIL NIL
    (|antiunifyC_syntactic_equivalence| SUBTYPE "antiunify(c)"
     "[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]"
-    (299 40 299 52))))
+    (300 40 300 52))))
  (|antiunifyC_syntactic_equivalence_TCC3| 0
   (|antiunifyC_syntactic_equivalence_TCC3-1| NIL 4005309742
    ("" (SKEEP) (("" (EXPAND "every" 1) NIL))) NIL NIL
    (|antiunifyC_syntactic_equivalence| SUBTYPE "null[(validConfiguration?)]"
     "list_adt[[# solved: list_adt[AUT[C_symbol]].list, substitution: sub, unsolved: list_adt[AUT[C_symbol]].list #]].list"
-    (299 54 299 58))))
+    (300 54 300 58))))
  (|antiunifyC_syntactic_equivalence| 0
   (|antiunifyC_syntactic_equivalence-0| "" 4005290180
    ("" (MEASURE-INDUCT+ "size(c`unsolved)" ("c"))
@@ -2490,7 +2415,7 @@
     (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
    NIL
    (|antiunifyC_syntactic_components| SUBTYPE "antiunifyC[C_symbol](plc)`2"
-    "(list_adt[qs_normal_conf[C_symbol]].cons?)" (307 21 307 38))))
+    "(list_adt[qs_normal_conf[C_symbol]].cons?)" (308 21 308 38))))
  (|antiunifyC_syntactic_components_TCC2| 0
   (|antiunifyC_syntactic_components_TCC2-1| NIL 4005069739
    ("" (SKEEP)
@@ -2527,7 +2452,7 @@
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
    NIL
    (|antiunifyC_syntactic_components| SUBTYPE "sc`unsolved"
-    "list_adt[AUT[C_symbol]].list" (308 24 308 35))))
+    "list_adt[AUT[C_symbol]].list" (309 24 309 35))))
  (|antiunifyC_syntactic_components_TCC3| 0
   (|antiunifyC_syntactic_components_TCC3-1| NIL 4005069739
    ("" (SKEEP)
@@ -2564,7 +2489,7 @@
     (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL))
    NIL
    (|antiunifyC_syntactic_components| SUBTYPE "sc`solved"
-    "list_adt[AUT[C_symbol]].list" (309 22 309 31))))
+    "list_adt[AUT[C_symbol]].list" (310 22 310 31))))
  (|antiunifyC_syntactic_components| 0
   (|antiunifyC_syntactic_components-1| NIL 4005081474
    ("" (SKEEP)
@@ -2584,5 +2509,351 @@
     (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
     (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL))
+   SHOSTAK))
+ (|antiunifyC_C_free_no_branching| 0
+  (|antiunifyC_C_free_no_branching-1| NIL 4005750591
+   ("" (MEASURE-INDUCT+ "size(plc)" ("plc") :ORDER "conv_ms_ord")
+    (("" (LABEL "IH" -1)
+      (("" (LABEL "free" -2)
+        (("" (LABEL "goal" 1)
+          (("" (CASE "cons?(x!1`1)")
+            (("1"
+              (LEMMA
+               "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]"
+               ("cons?_var" "x!1`1"))
+              (("1" (LABEL "l_eta" -1)
+                (("1" (REPLACE "l_eta" "free" :DIR RL)
+                  (("1" (REWRITE "C_free_confs_cons" "free")
+                    (("1" (FLATTEN "free")
+                      (("1" (CASE "cons?(car(x!1`1)`unsolved)")
+                        (("1"
+                          (CASE
+                              "FORALL (p: valid_plc): cons?(p`1) AND cdr(p`1) = cdr(x!1`1) AND p`2 = x!1`2 AND C_free_conf?(car(p`1)) AND conv_ms_ord(size(p), size(x!1)) IMPLIES length(antiunifyC(p)`2) = length(x!1`1) + length(x!1`2)")
+                          (("1" (LABEL "G" -1)
+                            (("1" (EXPAND "antiunifyC" "goal")
+                              (("1" (ASSERT)
+                                (("1"
+                                  (LEMMA "C_free_no_DecCmmF"
+                                   ("c" "car(x!1`1)"))
+                                  (("1" (ASSERT)
+                                    (("1" (CASE "match_DecF_conf?(car(x!1`1))")
+                                      (("1" (LEMMA "antiunifyC_TCC4")
+                                        (("1" (INST -1 "x!1" "x!1`1" "x!1`2")
+                                          (("1" (ASSERT)
+                                            (("1" (INST -1 "car(x!1`1)")
+                                              (("1" (ASSERT)
+                                                (("1" (LEMMA "antiunifyC_TCC5")
+                                                  (("1"
+                                                    (INST -1 "x!1" "x!1`1"
+                                                     "x!1`2")
+                                                    (("1" (ASSERT)
+                                                      (("1"
+                                                        (INST -1 "car(x!1`1)")
+                                                        (("1" (ASSERT)
+                                                          (("1"
+                                                            (INST "G"
+                                                             "DecF(x!1)")
+                                                            (("1"
+                                                              (TYPEPRED
+                                                               "DecF(x!1)")
+                                                              (("1"
+                                                                (LEMMA
+                                                                 "C_free_car_DecF"
+                                                                 ("plc" "x!1"))
+                                                                (("1" (ASSERT)
+                                                                  NIL)))))))))))))))))))))))))))
+                                       ("2"
+                                        (CASE "match_DecP_conf?(car(x!1`1))")
+                                        (("1" (LEMMA "antiunifyC_TCC7")
+                                          (("1" (INST -1 "x!1" "x!1`1" "x!1`2")
+                                            (("1" (ASSERT)
+                                              (("1" (INST -1 "car(x!1`1)")
+                                                (("1" (ASSERT)
+                                                  (("1" (INST "G" "DecP(x!1)")
+                                                    (("1"
+                                                      (TYPEPRED "DecP(x!1)")
+                                                      (("1"
+                                                        (LEMMA
+                                                         "C_free_car_DecP"
+                                                         ("plc" "x!1"))
+                                                        (("1" (ASSERT)
+                                                          NIL)))))))))))))))))
+                                         ("2"
+                                          (CASE "match_Synt_conf?(car(x!1`1))")
+                                          (("1" (ASSERT)
+                                            (("1"
+                                              (NAME-REPLACE "cS"
+                                               "antiunif_C[C_symbol].Synt(car(x!1`1))"
+                                               :HIDE? NIL)
+                                              (("1" (LEMMA "antiunifyC_TCC8")
+                                                (("1"
+                                                  (INST -1 "x!1" "x!1`1"
+                                                   "x!1`2")
+                                                  (("1" (ASSERT)
+                                                    (("1"
+                                                      (INST -1 "car(x!1`1)")
+                                                      (("1" (ASSERT)
+                                                        (("1"
+                                                          (INST -1 "cS"
+                                                           "(cons(cS, cdr(x!1`1)), x!1`2)")
+                                                          (("1" (ASSERT)
+                                                            (("1"
+                                                              (LEMMA
+                                                               "antiunifyC_TCC9")
+                                                              (("1"
+                                                                (INST -1 "x!1"
+                                                                 "x!1`1"
+                                                                 "x!1`2")
+                                                                (("1" (ASSERT)
+                                                                  (("1"
+                                                                    (INST -1
+                                                                     "car(x!1`1)")
+                                                                    (("1"
+                                                                      (ASSERT)
+                                                                      (("1"
+                                                                        (INST
+                                                                         -1
+                                                                         "cS"
+                                                                         "(cons(cS, cdr(x!1`1)), x!1`2)")
+                                                                        (("1"
+                                                                          (ASSERT)
+                                                                          (("1"
+                                                                            (INST
+                                                                             "G"
+                                                                             "(cons(cS, cdr(x!1`1)), x!1`2)")
+                                                                            (("1"
+                                                                              (LEMMA
+                                                                               "validConfiguration_C_syntactic"
+                                                                               ("c"
+                                                                                "car(x!1`1)"))
+                                                                              (("1"
+                                                                                (LEMMA
+                                                                                 "match_Synt_C_syntactic"
+                                                                                 ("c"
+                                                                                  "car(x!1`1)"))
+                                                                                (("1"
+                                                                                  (LEMMA
+                                                                                   "Synt_C_syntactic"
+                                                                                   ("c"
+                                                                                    "car(x!1`1)"))
+                                                                                  (("1"
+                                                                                    (LEMMA
+                                                                                     "C_free_Synt"
+                                                                                     ("c"
+                                                                                      "car(x!1`1)"))
+                                                                                    (("1"
+                                                                                      (ASSERT)
+                                                                                      NIL)))))))))))))))))))))))))))))))))))))))))))
+                                           ("2" (ASSERT)
+                                            (("2" (LEMMA "antiunifyC_TCC10")
+                                              (("2"
+                                                (INST -1 "x!1" "x!1`1" "x!1`2")
+                                                (("2" (ASSERT)
+                                                  (("2" (INST -1 "car(x!1`1)")
+                                                    (("2" (ASSERT)
+                                                      (("2"
+                                                        (NAME-REPLACE "cV"
+                                                         "antiunif_C[C_symbol].Solve(car(x!1`1))"
+                                                         :HIDE? NIL)
+                                                        (("2"
+                                                          (LEMMA
+                                                           "antiunifyC_TCC11")
+                                                          (("2"
+                                                            (INST -1 "x!1"
+                                                             "x!1`1" "x!1`2")
+                                                            (("2" (ASSERT)
+                                                              (("2"
+                                                                (INST -1
+                                                                 "car(x!1`1)")
+                                                                (("2" (ASSERT)
+                                                                  (("2"
+                                                                    (INST -1
+                                                                     "cV"
+                                                                     "(cons(cV, cdr(x!1`1)), x!1`2)")
+                                                                    (("2"
+                                                                      (ASSERT)
+                                                                      (("2"
+                                                                        (LEMMA
+                                                                         "antiunifyC_TCC12")
+                                                                        (("2"
+                                                                          (INST
+                                                                           -1
+                                                                           "x!1"
+                                                                           "x!1`1"
+                                                                           "x!1`2")
+                                                                          (("2"
+                                                                            (ASSERT)
+                                                                            (("2"
+                                                                              (INST
+                                                                               -1
+                                                                               "car(x!1`1)")
+                                                                              (("2"
+                                                                                (ASSERT)
+                                                                                (("2"
+                                                                                  (INST
+                                                                                   -1
+                                                                                   "cV"
+                                                                                   "(cons(cV, cdr(x!1`1)), x!1`2)")
+                                                                                  (("2"
+                                                                                    (ASSERT)
+                                                                                    (("2"
+                                                                                      (INST
+                                                                                       "G"
+                                                                                       "(cons(cV, cdr(x!1`1)), x!1`2)")
+                                                                                      (("2"
+                                                                                        (LEMMA
+                                                                                         "validConfiguration_C_syntactic"
+                                                                                         ("c"
+                                                                                          "car(x!1`1)"))
+                                                                                        (("2"
+                                                                                          (LEMMA
+                                                                                           "match_Sol_C_syntactic"
+                                                                                           ("c"
+                                                                                            "car(x!1`1)"))
+                                                                                          (("2"
+                                                                                            (LEMMA
+                                                                                             "Solve_C_syntactic"
+                                                                                             ("c"
+                                                                                              "car(x!1`1)"))
+                                                                                            (("2"
+                                                                                              (LEMMA
+                                                                                               "C_free_Solve"
+                                                                                               ("c"
+                                                                                                "car(x!1`1)"))
+                                                                                              (("1"
+                                                                                                (ASSERT)
+                                                                                                NIL)
+                                                                                               ("2"
+                                                                                                (ASSERT)
+                                                                                                NIL)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                           ("2" (SKEEP)
+                            (("2" (INST "IH" "p")
+                              (("2"
+                                (LEMMA
+                                 "list_cons_eta[(antiunif_C[C_symbol].validConfiguration?)]"
+                                 ("cons?_var" "p`1"))
+                                (("2" (LABEL "p_eta" -1)
+                                  (("2"
+                                    (LEMMA "C_free_confs_cons"
+                                     ("c" "car(p`1)" "l" "cdr(p`1)"))
+                                    (("2" (LABEL "pfree" -1)
+                                      (("2" (REPLACE "p_eta" "pfree")
+                                        (("2" (ASSERT)
+                                          (("2"
+                                            (LEMMA "length_cdr_confs"
+                                             ("l" "p`1"))
+                                            (("2"
+                                              (LEMMA "length_cdr_confs"
+                                               ("l" "x!1`1"))
+                                              (("2" (ASSERT)
+                                                NIL)))))))))))))))))))))))
+                         ("2" (EXPAND "antiunifyC" "goal")
+                          (("2" (ASSERT)
+                            (("2"
+                              (INST "IH"
+                               "(cdr(x!1`1), cons(car(x!1`1), x!1`2))")
+                              (("2" (EXPAND "size" "IH")
+                                (("2"
+                                  (LEMMA "conv_ms_ord_remove_car"
+                                   ("l" "x!1`1"))
+                                  (("2" (ASSERT)
+                                    (("2"
+                                      (LEMMA "length_cdr_confs" ("l" "x!1`1"))
+                                      (("2" (EXPAND "length" "IH" 3)
+                                        (("2" (ASSERT)
+                                          NIL)))))))))))))))))))))))))))))
+             ("2" (EXPAND "antiunifyC" "goal")
+              (("2" (ASSERT)
+                (("2" (EXPAND "length" "goal" 1) NIL)))))))))))))))
+   ((|conv_ms_ord_remove_car| FORMULA-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|nice?| DEF-DECL "bool" |first_order_substitution| NIL)
+    (|sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|basic_sub| TYPE-EQ-DECL NIL |first_order_substitution| NIL)
+    (|constant| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|first_order_term| TYPE-DECL NIL |first_order_term_adt| NIL)
+    (|List_AUT| TYPE-EQ-DECL NIL |antiunif| NIL)
+    (|match_DecF_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|antiunifyC_TCC5| TERMINATION-TCC NIL |antiunif_C| NIL)
+    (|DecF| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+        cons?(cp`unsolved) AND
+         cdr(c`unsolved) = cdr(cp`unsolved) AND
+          subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+           app(sym((car(c`unsolved))`lhs),
+               variable(car(cp`unsolved)`label))
+           AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|sym| CONST-DECL "string" |first_order_terms_properties| NIL)
+    (|app| ADT-CONSTRUCTOR-DECL "[[f_symbol, first_order_term] -> (app?)]"
+     |first_order_term_adt| NIL)
+    (|app?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|variable| ADT-CONSTRUCTOR-DECL "[variable -> (var?)]"
+     |first_order_term_adt| NIL)
+    (|var?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|match_DecF_nonC_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|antiunifyC_TCC4| SUBTYPE-TCC NIL |antiunif_C| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|Synt| CONST-DECL "{cp: (validConfiguration?) |
+   subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+    car(c`unsolved)`lhs
+    AND size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|antiunifyC_TCC9| TERMINATION-TCC NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif| NIL)
+    (|match_Synt_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|antiunifyC_TCC8| SUBTYPE-TCC NIL |antiunif_C| NIL)
+    (|antiunifyC_TCC10| SUBTYPE-TCC NIL |antiunif_C| NIL)
+    (|antiunifyC_TCC11| SUBTYPE-TCC NIL |antiunif_C| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif| NIL)
+    (|antiunifyC_TCC12| TERMINATION-TCC NIL |antiunif_C| NIL)
+    (|Solve| CONST-DECL
+     "{cp: (validConfiguration?) | size(cp`unsolved) < size(c`unsolved)}"
+     |antiunif_C| NIL)
+    (|match_Sol_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|antiunifyC_TCC7| TERMINATION-TCC NIL |antiunif_C| NIL)
+    (|DecP| CONST-DECL "{plcp: (valid_plc?) |
+   cons?(plcp`1) AND
+    cdr(plcp`1) = cdr(plc`1) AND
+     plcp`2 = plc`2 AND
+      LET cp = car(plcp`1), c = car(plc`1) IN
+             cons?(cp`unsolved) AND cons?(cdr(cp`unsolved))
+         AND (cdr(cdr(cp`unsolved)) = cdr(c`unsolved))
+         AND (subs(cp`substitution)(variable(car(c`unsolved)`label)) =
+               pair(variable(car(cp`unsolved)`label),
+                    variable(car(cdr(cp`unsolved))`label)))
+         AND (size(cp`unsolved) < size(c`unsolved))}"
+     |antiunif_C| NIL)
+    (|pair| ADT-CONSTRUCTOR-DECL
+     "[[first_order_term, first_order_term] -> (pair?)]" |first_order_term_adt|
+     NIL)
+    (|pair?| ADT-RECOGNIZER-DECL "[first_order_term -> boolean]"
+     |first_order_term_adt| NIL)
+    (|match_DecP_conf?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|antiunifyC| DEF-DECL "(valid_plc?)" |antiunif_C| NIL)
+    (|variable| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|f_symbol| TYPE-EQ-DECL NIL |first_order_terms_properties| NIL)
+    (|Term| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (AUT TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|nice_C_sub| NONEMPTY-TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|Configuration| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|validConfiguration?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|qs_normal_conf| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|pair_lc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|valid_plc?| CONST-DECL "bool" |antiunif_C| NIL)
+    (|valid_plc| TYPE-EQ-DECL NIL |antiunif_C| NIL)
+    (|multisetT| TYPE-EQ-DECL NIL |multisetsT| NIL)
+    (|is_finite?| CONST-DECL "bool" |multisetsT| NIL)
+    (|finite_multisetT| TYPE-EQ-DECL NIL |multisetsT| NIL)
+    (|size| CONST-DECL "finite_multisetT" |antiunif_C| NIL)
+    (|well_founded?| CONST-DECL "bool" |orders| NIL)
+    (|conv_ms_ord| CONST-DECL "(well_founded?
+     [finite_multisetT[nat, restrict[[real, real], [nat, nat], bool](>)]])"
+     |antiunif_C| NIL))
    SHOSTAK)))
 

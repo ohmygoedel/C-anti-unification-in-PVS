@@ -14,148 +14,148 @@ antiunif_C_syntactic_TCCS: THEORY BEGIN
 	C_free?_TCC3: OBLIGATION
 	FORALL (t: first_order_term[constant, variable, f_symbol], f: f_symbol, u: first_order_term[constant, variable, f_symbol]): t = app(f, u) AND NOT C_symbol(f) IMPLIES <<[constant, variable, f_symbol](u, t)
 	
-	% Subtype TCC generated (at line 186, column 75) for  c
+	% Subtype TCC generated (at line 136, column 75) for  c
 	    % expected type  (validConfiguration?)
 	match_DecF_C_syntactic_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): validConfiguration?(c)
 	
-	% Subtype TCC generated (at line 290, column 67) for  leq
+	% Subtype TCC generated (at line 223, column 67) for  leq
 	    % expected type  (first_AUT_repeated?)
 	rep_AUT_in_C_free_TCC1: OBLIGATION
 	FORALL (leq: (antiunif_C[C_symbol].first_AUT_repeated?)): C_free_AUT?(car(leq)) IMPLIES first_AUT_repeated?(leq)
 	
-	% Subtype TCC generated (at line 296, column 29) for  (cons(c, null), null)
+	% Subtype TCC generated (at line 229, column 29) for  (cons(c, null), null)
 	    % expected type  valid_plc[C_symbol]
 	DecF_C_syntactic_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES valid_plc?[C_symbol](cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])
 	
-	% Subtype TCC generated (at line 297, column 45) for  plc
+	% Subtype TCC generated (at line 230, column 45) for  plc
 	    % expected type  {plc: (valid_plc?[C_symbol]) |
 	                   %    cons?(plc`1) AND match_DecF_nonC_conf?(car(plc`1))}
 	DecF_C_syntactic_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol]): plc = (cons(c, null), null) IMPLIES cons?[(validConfiguration?)](plc`1) AND match_DecF_nonC_conf?[C_symbol](car[(validConfiguration?)](plc`1))
 	
-	% Subtype TCC generated (at line 298, column 20) for  plcp`1
+	% Subtype TCC generated (at line 231, column 20) for  plcp`1
 	    % expected type  (cons?[(validConfiguration?)])
 	DecF_C_syntactic_TCC3: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND (cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = app[constant, variable, string](sym(car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`lhs), variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecF(plc) IMPLIES cons?[(validConfiguration?[C_symbol])](plcp`1)
 	
-	% Subtype TCC generated (at line 299, column 38) for  c
+	% Subtype TCC generated (at line 232, column 38) for  c
 	    % expected type  (match_DecF_conf?)
 	DecF_C_syntactic_TCC4: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND (cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = app[constant, variable, string](sym(car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`lhs), variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecF(plc) AND null?(cdr(plcp`1)) AND null?(plcp`2) IMPLIES validConfiguration?(c) AND match_DecF_conf?(c)
 	
-	% Subtype TCC generated (at line 299, column 24) for  antiunif.DecF(c)
+	% Subtype TCC generated (at line 232, column 24) for  antiunif.DecF(c)
 	    % expected type  [# solved: list[AUT[C_symbol]],
 	                   %    substitution: sub,
 	                   %    unsolved: list[AUT[C_symbol]] #]
 	DecF_C_syntactic_TCC5: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecF_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND (cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = app[constant, variable, string](sym(car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`lhs), variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecF(plc) AND null?(cdr(plcp`1)) AND null?(plcp`2) IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.DecF(c)`unsolved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.DecF(c)`solved)
 	
-	% Subtype TCC generated (at line 305, column 29) for  (cons(c, null), null)
+	% Subtype TCC generated (at line 238, column 29) for  (cons(c, null), null)
 	    % expected type  valid_plc[C_symbol]
 	DecP_C_syntactic_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES valid_plc?[C_symbol](cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])
 	
-	% Subtype TCC generated (at line 306, column 45) for  plc
+	% Subtype TCC generated (at line 239, column 45) for  plc
 	    % expected type  {plc: (valid_plc?[C_symbol]) |
 	                   %    cons?(plc`1) AND match_DecP_conf?(car(plc`1))}
 	DecP_C_syntactic_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol]): plc = (cons(c, null), null) IMPLIES cons?[(validConfiguration?)](plc`1) AND match_DecP_conf?[C_symbol](car[(validConfiguration?)](plc`1))
 	
-	% Subtype TCC generated (at line 307, column 20) for  plcp`1
+	% Subtype TCC generated (at line 240, column 20) for  plcp`1
 	    % expected type  (cons?[(validConfiguration?)])
 	DecP_C_syntactic_TCC3: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND cons?[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (cdr[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = pair[constant, variable, f_symbol](variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label), variable[constant, variable, f_symbol](car[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved))`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecP(plc) IMPLIES cons?[(validConfiguration?[C_symbol])](plcp`1)
 	
-	% Subtype TCC generated (at line 308, column 38) for  c
+	% Subtype TCC generated (at line 241, column 38) for  c
 	    % expected type  (match_DecP_conf?)
 	DecP_C_syntactic_TCC4: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND cons?[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (cdr[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = pair[constant, variable, f_symbol](variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label), variable[constant, variable, f_symbol](car[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved))`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecP(plc) AND null?(cdr(plcp`1)) AND null?(plcp`2) IMPLIES validConfiguration?(c) AND match_DecP_conf?(c)
 	
-	% Subtype TCC generated (at line 308, column 24) for  antiunif.DecP(c)
+	% Subtype TCC generated (at line 241, column 24) for  antiunif.DecP(c)
 	    % expected type  [# solved: list[AUT[C_symbol]],
 	                   %    substitution: sub,
 	                   %    unsolved: list[AUT[C_symbol]] #]
 	DecP_C_syntactic_TCC5: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) AND antiunif_C[C_symbol].match_DecP_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], plcp: {plcp: (valid_plc?[C_symbol]) |      cons?[(validConfiguration?)](plcp`1) AND (cdr[(validConfiguration?)](plcp`1) = cdr[(validConfiguration?)](plc`1)) AND (plcp`2 = plc`2) AND cons?[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved) AND cons?[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) AND (cdr[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)) = cdr[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)) AND (subs(car[(validConfiguration?)](plcp`1)`substitution)(variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plc`1)`unsolved)`label)) = pair[constant, variable, f_symbol](variable[constant, variable, f_symbol](car[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved)`label), variable[constant, variable, f_symbol](car[AUT[C_symbol]](cdr[AUT[C_symbol]](car[(validConfiguration?)](plcp`1)`unsolved))`label))) AND (size[C_symbol](car[(validConfiguration?)](plcp`1)`unsolved) < size[C_symbol](car[(validConfiguration?)](plc`1)`unsolved))}): plc = (cons(c, null), null) AND plcp = antiunif_C[C_symbol].DecP(plc) AND null?(cdr(plcp`1)) AND null?(plcp`2) IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.DecP(c)`unsolved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.DecP(c)`solved)
 	
-	% Subtype TCC generated (at line 313, column 51) for  c
+	% Subtype TCC generated (at line 246, column 51) for  c
 	    % expected type  (match_Synt_conf?)
 	Synt_C_syntactic_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].match_Synt_conf?)): validConfiguration?(c) AND match_Synt_conf?(c)
 	
-	% Subtype TCC generated (at line 313, column 37) for  antiunif.Synt(c)
+	% Subtype TCC generated (at line 246, column 37) for  antiunif.Synt(c)
 	    % expected type  [# solved: list[AUT[C_symbol]],
 	                   %    substitution: sub,
 	                   %    unsolved: list[AUT[C_symbol]] #]
 	Synt_C_syntactic_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].match_Synt_conf?)): every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.Synt(c)`unsolved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.Synt(c)`solved)
 	
-	% Subtype TCC generated (at line 318, column 77) for  c
+	% Subtype TCC generated (at line 251, column 77) for  c
 	    % expected type  (match_Sol_conf?)
 	Solve_C_syntactic_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].match_Sol_conf?)): C_free_conf?(c) IMPLIES validConfiguration?(c) AND match_Sol_conf?(c)
 	
-	% Subtype TCC generated (at line 318, column 62) for  antiunif.Solve(c)
+	% Subtype TCC generated (at line 251, column 62) for  antiunif.Solve(c)
 	    % expected type  [# solved: list[AUT[C_symbol]],
 	                   %    substitution: sub,
 	                   %    unsolved: list[AUT[C_symbol]] #]
 	Solve_C_syntactic_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].match_Sol_conf?)): C_free_conf?(c) IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.Solve(c)`unsolved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunif.Solve(c)`solved)
 	
-	% Subtype TCC generated (at line 329, column 23) for  plc`1
+	% Subtype TCC generated (at line 262, column 23) for  plc`1
 	    % expected type  (cons?[(validConfiguration?)])
 	C_free_car_DecF_TCC1: OBLIGATION
 	FORALL (plc: valid_plc[C_symbol] | cons?[(validConfiguration?)](plc`1) AND antiunif_C[C_symbol].match_DecF_nonC_conf?(car[(validConfiguration?)](plc`1))): cons?[(validConfiguration?[C_symbol])](plc`1)
 	
-	% Subtype TCC generated (at line 330, column 25) for
+	% Subtype TCC generated (at line 263, column 25) for
 	    % antiunif_C[C_symbol].DecF(plc)`1
 	    % expected type  (cons?[(validConfiguration?)])
 	C_free_car_DecF_TCC2: OBLIGATION
 	FORALL (plc: valid_plc[C_symbol] | cons?[(validConfiguration?)](plc`1) AND antiunif_C[C_symbol].match_DecF_nonC_conf?(car[(validConfiguration?)](plc`1))): C_free_conf?(car(plc`1)) IMPLIES cons?[(validConfiguration?[C_symbol])](antiunif_C[C_symbol].DecF(plc)`1)
 	
-	% Subtype TCC generated (at line 335, column 23) for  plc`1
+	% Subtype TCC generated (at line 268, column 23) for  plc`1
 	    % expected type  (cons?[(validConfiguration?)])
 	C_free_car_DecP_TCC1: OBLIGATION
 	FORALL (plc: valid_plc[C_symbol] | cons?[(validConfiguration?)](plc`1) AND antiunif_C[C_symbol].match_DecP_conf?(car[(validConfiguration?)](plc`1))): cons?[(validConfiguration?[C_symbol])](plc`1)
 	
-	% Subtype TCC generated (at line 336, column 25) for
+	% Subtype TCC generated (at line 269, column 25) for
 	    % antiunif_C[C_symbol].DecP(plc)`1
 	    % expected type  (cons?[(validConfiguration?)])
 	C_free_car_DecP_TCC2: OBLIGATION
 	FORALL (plc: valid_plc[C_symbol] | cons?[(validConfiguration?)](plc`1) AND antiunif_C[C_symbol].match_DecP_conf?(car[(validConfiguration?)](plc`1))): C_free_conf?(car(plc`1)) IMPLIES cons?[(validConfiguration?[C_symbol])](antiunif_C[C_symbol].DecP(plc)`1)
 	
-	% Subtype TCC generated (at line 365, column 29) for  (cons(c, null), null)
+	% Subtype TCC generated (at line 299, column 29) for  (cons(c, null), null)
 	    % expected type  valid_plc[C_symbol]
 	antiunifyC_syntactic_equivalence_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES valid_plc?[C_symbol](cons[(antiunif_C[C_symbol].validConfiguration?)](c, null[(antiunif_C[C_symbol].validConfiguration?)]), null[qs_normal_conf[C_symbol]])
 	
-	% Subtype TCC generated (at line 366, column 40) for  antiunify(c)
+	% Subtype TCC generated (at line 300, column 40) for  antiunify(c)
 	    % expected type  [# solved: list[AUT[C_symbol]],
 	                   %    substitution: sub,
 	                   %    unsolved: list[AUT[C_symbol]] #]
 	antiunifyC_syntactic_equivalence_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], res: (valid_plc?[C_symbol])): plc = (cons(c, null), null) AND res = antiunifyC(plc) AND null?(res`1) IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunify(c)`unsolved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(antiunify(c)`solved)
 	
-	% Subtype TCC generated (at line 366, column 54) for  null
+	% Subtype TCC generated (at line 300, column 54) for  null
 	    % expected type  list[[# solved: list[AUT[C_symbol]],
 	                   %         substitution: sub,
 	                   %         unsolved: list[AUT[C_symbol]] #]]
 	antiunifyC_syntactic_equivalence_TCC3: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], res: (valid_plc?[C_symbol])): plc = (cons(c, null), null) AND res = antiunifyC(plc) AND null?(res`1) IMPLIES every[Configuration](LAMBDA (t: [# solved: List_AUT, substitution: sub, unsolved: List_AUT #]): every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(t`solved) AND every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(t`unsolved))(null[(validConfiguration?)])
 	
-	% Subtype TCC generated (at line 374, column 21) for  antiunifyC(plc)`2
+	% Subtype TCC generated (at line 308, column 21) for  antiunifyC(plc)`2
 	    % expected type  (cons?[qs_normal_conf[C_symbol]])
 	antiunifyC_syntactic_components_TCC1: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol]): plc = (cons(c, null), null) IMPLIES cons?[qs_normal_conf[C_symbol]](antiunifyC[C_symbol](plc)`2)
 	
-	% Subtype TCC generated (at line 375, column 24) for  sc`unsolved
+	% Subtype TCC generated (at line 309, column 24) for  sc`unsolved
 	    % expected type  list[AUT[C_symbol]]
 	antiunifyC_syntactic_components_TCC2: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], nc: qs_normal_conf[C_symbol], sc: (validConfiguration?)): plc = (cons(c, null), null) AND nc = car(antiunifyC(plc)`2) AND sc = antiunify(c) IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(sc`unsolved)
 	
-	% Subtype TCC generated (at line 376, column 22) for  sc`solved
+	% Subtype TCC generated (at line 310, column 22) for  sc`solved
 	    % expected type  list[AUT[C_symbol]]
 	antiunifyC_syntactic_components_TCC3: OBLIGATION
 	FORALL (c: (antiunif_C[C_symbol].validConfiguration?)): C_free_conf?(c) IMPLIES FORALL (plc: valid_plc[C_symbol], nc: qs_normal_conf[C_symbol], sc: (validConfiguration?)): plc = (cons(c, null), null) AND nc = car(antiunifyC(plc)`2) AND sc = antiunify(c) AND nc`unsolved = sc`unsolved IMPLIES every[AUT](LAMBDA (t: AUT): C_term?[C_symbol](t`lhs) AND C_term?[C_symbol](t`rhs))(sc`solved)
